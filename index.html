@@ -3,45 +3,50 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-<title>新生兒職能治療病歷紀錄</title>
+<title>早療隨手記・新生兒版</title>
 <style>
   :root{
-    --bg:#f2f5f7; --card:#ffffff; --text:#182430; --muted:#66727e; --border:#dbe2e8;
-    --accent:#0f766e; --accent2:#0d9488; --accent-contrast:#ffffff; --chip-bg:#eef2f4; --chip-active:#0f766e;
-    --danger:#c0392b; --input-bg:#ffffff;
+    --bg:#eff6f5; --card:#ffffff; --text:#132422; --muted:#5d716e; --border:#d9e8e5;
+    --accent:#0f766e; --accent2:#0d9488; --accent-contrast:#ffffff; --chip-bg:#e6f2f0; --chip-active:#0f766e;
+    --danger:#c0392b; --input-bg:#ffffff; --tab:#8fd4c8;
   }
   @media (prefers-color-scheme: dark){
-    :root{ --bg:#11151a; --card:#1a2027; --text:#e7edf2; --muted:#98a5b1; --border:#2b333c; --chip-bg:#212a33; --input-bg:#161c22; }
+    :root{ --bg:#101917; --card:#182420; --text:#e2f0ed; --muted:#93aca7; --border:#283a36; --chip-bg:#1d2c28; --input-bg:#152220; }
   }
   *{box-sizing:border-box;}
   body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.5;padding-bottom:60px;}
   .wrap{max-width:880px;margin:0 auto;padding:0 12px;}
-  header.topbar{position:sticky;top:0;z-index:20;background:var(--accent);color:var(--accent-contrast);padding:10px 0;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+  .pagenav{font-size:11.5px;text-align:center;padding:6px 0;color:var(--muted);}
+  .pagenav a{color:var(--muted);text-decoration:none;padding:2px 4px;}
+  .pagenav a:hover{color:var(--accent2);text-decoration:underline;}
+  header.topbar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--border);padding:10px 0;}
   header.topbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;}
-  header.topbar h1{font-size:16px;margin:0;font-weight:700;white-space:nowrap;}
+  header.topbar h1{font-size:16px;margin:0;font-weight:700;white-space:nowrap;color:var(--text);}
   .topbtns{display:flex;gap:6px;flex-wrap:wrap;}
-  .topbtns button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 10px;font-size:12.5px;cursor:pointer;white-space:nowrap;}
-  .topbtns button:active{background:rgba(255,255,255,.3);}
-  .save-indicator{font-size:11px;opacity:.85;width:100%;text-align:right;}
-  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;margin:12px 0;overflow:hidden;}
-  .card > summary, .card-header{padding:12px 14px;font-weight:700;font-size:14.5px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(var(--card),var(--card));list-style:none;}
+  .topbtns button{background:var(--chip-bg);color:var(--accent);border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:12.5px;cursor:pointer;white-space:nowrap;}
+  .topbtns button:active{background:var(--accent);color:#fff;}
+  .save-indicator{font-size:11px;opacity:.75;width:100%;text-align:right;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;margin:14px 0;overflow:hidden;position:relative;}
+  .card::before{content:'';position:absolute;top:0;left:18px;width:34px;height:6px;background:var(--tab);border-radius:0 0 6px 6px;opacity:.8;}
+  .card > summary, .card-header{padding:14px 16px 12px;font-weight:700;font-size:14.5px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;}
   .card > summary::-webkit-details-marker{display:none;}
   .card > summary::after{content:'▾';color:var(--muted);transition:transform .15s;}
   details:not([open]) > summary::after{transform:rotate(-90deg);}
-  .card-body{padding:6px 14px 16px;}
-  .patient-card{padding:14px;}
-  .patient-card h1{font-size:15px;margin:0 0 10px;}
+  .card-body{padding:6px 16px 18px;}
+  .patient-card{padding:14px 16px;}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;}
   .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px 12px;}
   @media (max-width:560px){ .grid, .grid3{grid-template-columns:1fr 1fr;} }
   .subhead{font-weight:700;font-size:13px;color:var(--accent2);margin:14px 0 6px;border-left:3px solid var(--accent2);padding-left:8px;}
+  .subdetails{margin-top:12px;border-top:1px dashed var(--border);padding-top:10px;}
+  .subdetails summary{cursor:pointer;font-weight:700;font-size:12px;color:var(--muted);}
   .f-item{display:flex;flex-direction:column;gap:4px;margin:6px 0;font-size:13px;}
   .f-item.full{grid-column:1/-1;}
   .f-label{color:var(--muted);font-size:12.5px;}
   .f-label-row{display:flex;justify-content:space-between;align-items:center;gap:8px;}
   .f-input-wrap{display:flex;align-items:center;gap:6px;}
   input[type=text],input[type=number],textarea{
-    background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:8px;
+    background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:10px;
     padding:8px 10px;font-size:14px;width:100%;font-family:inherit;
   }
   textarea{resize:vertical;min-height:38px;}
@@ -78,7 +83,7 @@
   .divider{height:1px;background:var(--border);margin:10px 0;}
   #exportPanel{display:none;}
   #exportBox{width:100%;min-height:340px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;white-space:pre;}
-  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1a2027;color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;z-index:100;opacity:0;transition:opacity .2s;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.3);}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#132422;color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;z-index:100;opacity:0;transition:opacity .2s;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.3);}
   .toast.show{opacity:1;}
   .privacy-note{font-size:11px;color:var(--muted);text-align:center;padding:10px 0 0;}
   .goal-row{display:flex;flex-direction:column;gap:4px;padding:8px 0;border-bottom:1px dashed var(--border);}
@@ -91,11 +96,17 @@
 </head>
 <body>
 
+<div class="pagenav">
+  <a href="幼兒早療隨手記.html">🧒 幼兒版(1-6歲)</a> ·
+  <a href="嬰幼兒早療隨手記.html">👶 嬰幼兒版(1歲以下)</a> ·
+  <a href="新生兒早療隨手記.html">🧸 新生兒版</a>
+</div>
+
 <header class="topbar">
   <div class="wrap">
-    <h1>🧸 新生兒職能治療病歷</h1>
+    <h1>🌱 早療隨手記・新生兒版</h1>
     <div class="topbtns">
-      <button id="btnExport">📋 複製病歷全文</button>
+      <button id="btnExport">📋 整理成一段話</button>
       <button id="btnClear">🗑 清空重填</button>
     </div>
     <div class="save-indicator" id="saveIndicator">尚未儲存</div>
@@ -105,72 +116,54 @@
 <div class="wrap">
 
   <div class="card patient-card">
-    <div class="f-label-row" style="margin-bottom:8px;">
-      <h1 style="margin:0;">病人資料</h1>
-      <button class="mini-btn" id="btnLoadPatient">🔎 載入此病人上次病歷</button>
-    </div>
     <div class="grid3">
-      <div class="f-item"><span class="f-label">病人姓名</span><input data-field="name" type="text" placeholder="去識別化代號/姓名" /></div>
-      <div class="f-item"><span class="f-label">出生日期</span><input data-field="dob" type="text" placeholder="114-02-27" /></div>
-      <div class="f-item"><span class="f-label">性別</span><div class="btn-group" data-field="sex" data-mode="single"><button data-value="男">男</button><button data-value="女">女</button></div></div>
-      <div class="f-item full"><span class="f-label">病歷類型</span><div class="btn-group" data-field="noteType" data-mode="single"><button data-value="初評">初評</button><button data-value="進展">進展</button><button data-value="結案">結案</button></div></div>
+      <div class="f-item"><span class="f-label">代號</span><input data-field="caseCode" type="text" placeholder="幫這次記錄取個代號,例如:小天" /></div>
+      <div class="f-item"><span class="f-label">性別(選填)</span><div class="btn-group" data-field="sex" data-mode="single"><button data-value="男">男</button><button data-value="女">女</button></div></div>
+      <div class="f-item"><span class="f-label">出生狀況(選填)</span><div class="btn-group" data-field="termType" data-mode="single"><button data-value="足月">足月</button><button data-value="早產">早產</button></div></div>
+      <div class="f-item full">
+        <span class="f-label">這則記錄是</span>
+        <div class="f-label-row" style="justify-content:flex-start;gap:10px;">
+          <div class="btn-group" data-field="noteType" data-mode="single"><button data-value="初評">第一次記錄</button><button data-value="進展">追蹤記錄</button><button data-value="結案">階段小結</button></div>
+          <button class="mini-btn" id="btnLoadPatient">🔎 載入這個代號上次的記錄</button>
+        </div>
+      </div>
     </div>
     <div class="note" id="patientMatchNote"></div>
   </div>
 
   <details class="card" open>
-    <summary>一、基本資料</summary>
+    <summary>基本狀況</summary>
     <div class="card-body" id="sec-basic"></div>
   </details>
 
-  <details class="card">
-    <summary>二、出生史</summary>
-    <div class="card-body" id="sec-birth"></div>
-  </details>
-
-  <details class="card">
-    <summary>三-1、功能性進食表現評估</summary>
+  <details class="card" open>
+    <summary>口腔動作與餵食</summary>
     <div class="card-body" id="sec-feeding"></div>
   </details>
 
-  <details class="card">
-    <summary>三-2、神經動作系統評估</summary>
+  <details class="card" open>
+    <summary>肌肉張力與姿勢</summary>
     <div class="card-body" id="sec-neuromotor"></div>
   </details>
 
-  <details class="card">
-    <summary>三-3、神經行為表現評估</summary>
+  <details class="card" open>
+    <summary>反射與神經行為</summary>
     <div class="card-body" id="sec-neurobehavior"></div>
   </details>
 
   <details class="card">
-    <summary>三-4、環境評估</summary>
-    <div class="card-body" id="sec-env"></div>
-  </details>
-
-  <details class="card">
-    <summary>四、主要問題</summary>
-    <div class="card-body" id="sec-chief"></div>
-  </details>
-
-  <details class="card">
-    <summary>五、治療目標</summary>
-    <div class="card-body" id="sec-goals"></div>
-  </details>
-
-  <details class="card">
-    <summary>六、治療計畫</summary>
+    <summary>想到的方向</summary>
     <div class="card-body" id="sec-plan"></div>
   </details>
 
   <details class="card">
-    <summary>七、建議</summary>
+    <summary>後續安排</summary>
     <div class="card-body" id="sec-suggest"></div>
   </details>
 
   <div class="card patient-card">
     <div class="grid">
-      <div class="f-item"><span class="f-label">職能治療師</span><input data-field="therapist" type="text" /></div>
+      <div class="f-item"><span class="f-label">記錄者</span><input data-field="therapist" type="text" /></div>
       <div class="f-item"><span class="f-label">時間</span><input data-field="therapistTime" type="text" placeholder="114年03月19日 10時00分" /></div>
     </div>
   </div>
@@ -178,7 +171,7 @@
   <div class="card" id="exportPanel">
     <div class="card-body">
       <div class="f-label-row" style="margin:10px 0 6px;flex-wrap:wrap;gap:6px;">
-        <span class="f-label">病歷全文預覽(可直接全選複製,貼到醫院系統)</span>
+        <span class="f-label">整理好的一段話(可直接全選複製,自己貼到正式系統)</span>
         <span style="display:flex;gap:6px;">
           <button class="mini-btn" id="btnCopyAgain">再次複製</button>
           <button class="mini-btn" id="btnDownloadPdf">📄 下載PDF</button>
@@ -188,7 +181,7 @@
     </div>
   </div>
 
-  <p class="privacy-note">※ 所有內容僅儲存在本機瀏覽器(localStorage),不會上傳到任何伺服器。清除瀏覽器資料將會遺失草稿,請於完成後盡快複製貼上至醫院正式系統。</p>
+  <p class="privacy-note">※ 所有內容僅儲存在這台電腦的瀏覽器裡(localStorage),不會上傳到任何伺服器。清除瀏覽器資料將會遺失草稿,整理好的內容記得盡快自行貼到正式系統。</p>
 </div>
 
 <div id="printArea" class="print-only"></div>
@@ -219,11 +212,12 @@ const OPT_STRETCHSUB = ['上肢','手部','下肢','髖部','踝部'];
 const OPT_TXPLAN = ['伸展活動','治療性擺位','肢體動作誘發','口部動作誘發','非營養吸吮訓練','吸吮節律訓練','口腔感覺訓練','口腔減敏感','定向行為訓練','臉頰按摩','其他'];
 
 /* ---------------- 常用詞(中文) ---------------- */
+const CHIPS_NOTES = ['早產,關心整體發展','足月,無特殊病史','醫療上已有診斷,詳見正式病歷(這裡不重複記錄)'];
 const CHIPS_TONGUE = ['前後動作幅度不足','包覆奶嘴動作不佳','動作不流暢','吸吮節律不穩定','舌頭力道不足','吞嚥相關動作不完整','伸展期舌頭過度前伸,超出下唇邊緣','動作節律不規則','因習慣化/呼吸不佳/疲勞,無法持續吸吮達2分鐘','吸吮與呼吸不協調','舌頭鬆軟扁平、舌溝消失','舌頭後縮/拱起/被拉向口咽部','舌頭不對稱/側偏','舌頭無動作反應','舌尖抬高','舌根抬高','舌頭拱起成團'];
 const CHIPS_JAW = ['下巴後縮,活動度偏低','下頷下壓程度不一致','啟動動作困難','無法自行含住奶嘴','動作幅度小,合併顫抖','對奶嘴初始刺激無反應','開合幅度過大,影響含乳密合度','開合幅度過小','緊咬奶嘴','動作左右不對稱','營養與非營養吸吮節律無明顯變化','下頷後縮','顳顎關節緊繃','嘴巴張開'];
 const CHIPS_LIP = ['無法完全封閉奶嘴','唇部無法外翻','唇部力量不足,含乳不密合','唇部緊閉但過度用力','唇部沒有完全閉合'];
 const CHIPS_HYOID = ['舌骨動作受到抗拒','舌骨動作幅度不足','舌骨動作大致正常'];
-const CHIPS_FEEDING = ['由口餵食過程無嗆咳嗆奶','吸吞協調較緩慢','需協助嘟起雙頰','血氧飽和度會降至___%左右','不會自行喚醒,需哭鬧口渴才協助喚起奶嘴','換氣節律不穩定','偶有嗆咳/嘔吐','餵食中需暫停休息','吸吞氧氣量會需要協助喚起'];
+const CHIPS_FEEDING = ['由口餵食過程無嗆咳嗆奶','吸吞協調較緩慢','需協助嘟起雙頰','不會自行喚醒,需哭鬧口渴才協助喚起奶嘴','換氣節律不穩定','偶有嗆咳/嘔吐','餵食中需暫停休息'];
 const CHIPS_POSTURE = ['頭部多偏右','頭部多偏左','四肢多伸直,少彎曲動作','誘發後可出現但無法維持','刺激肢體後出現小幅度手腳動作','整體肌力偏低','容易蹬動','容易全身用力伸直','肢體活動可,伴隨輕微彎曲','姿勢尚稱對稱'];
 const CHIPS_LIMB = ['上肢可出現1-2次抗地心動作','下肢刺激下可對稱彎曲','下肢自然伸直姿勢','四肢動作幅度小','誘發後動作無法維持','動作幅度大,少彎曲動作'];
 const CHIPS_REACTION = ['敏感、易躁動','觸碰身體或環境聲音容易誘發躁動','容易拱背','大多不太動,輕觸及本體覺刺激後可誘發小幅度肢體動作','動一動後容易開始躁動','需在手掌回握下才能維持穩定','可接受和緩的肢體擺動'];
@@ -259,62 +253,26 @@ function h_check(id,label){
 function buildBasicInfo(){
   return `
   <div class="grid">
-    ${h_field('assessDate','評估日期',{placeholder:'114年03月19日'})}
-    ${h_field('chronoAgeDays','生理年齡(Chronological Age)',{type:'number',unit:'天'})}
-    ${h_field('pma','月經後孕齡(PMA)',{unit:'週',placeholder:'33+3'})}
+    ${h_field('assessDate','記錄日期',{placeholder:'114年03月19日'})}
   </div>
-  <div class="subhead">母親之孕產史</div>
-  <div class="grid3">
-    ${h_field('gG','孕次 G',{type:'number'})}
-    ${h_field('gP','產次 P',{type:'number'})}
-    ${h_field('gSA','流產次 SA',{type:'number'})}
-    ${h_field('gAA','AA',{type:'number'})}
-    ${h_field('gE','E',{type:'number'})}
-  </div>
-  <div class="grid">
-    ${h_choice('twinType','母親此次胎數',['單胞胎','雙胞胎','其他'])}
-    ${h_field('twinOther','(其他,請說明)')}
-    ${h_choice('birthOrder','胎序',['A','B','其他'])}
-    ${h_field('birthOrderOther','(其他,請說明)')}
-  </div>
-  <div class="grid">
-    ${h_field('diagnosis','診斷',{full:true,placeholder:'例如: preterm immaturity'})}
-    ${h_field('otherMedicalProblems','其他醫療問題',{full:true})}
-  </div>`;
-}
-
-function buildBirthHistory(){
-  return `
-  <div class="grid">
-    ${h_choice('termType','足月產／早產',['足月產','早產'])}
-    ${h_field('ga','懷孕週數(GA)',{unit:'週'})}
-    ${h_field('birthWeight','出生體重',{type:'number',unit:'公克'})}
-    ${h_choice('deliveryMode','分娩方式',['自然產','剖腹產'])}
-  </div>
-  <div class="subhead">Apgar Score</div>
-  <div class="grid3">
-    ${h_field('apgar1','1分鐘',{type:'number',unit:'分'})}
-    ${h_field('apgar5','5分鐘',{type:'number',unit:'分'})}
-    ${h_field('apgar10','10分鐘',{type:'number',unit:'分'})}
-  </div>
-  ${h_multi('resus','急救處置',OPT_RESUS)}
-  ${h_field('resusOther','急救處置-其他說明')}
-  <div class="subhead">腦部檢查結果</div>
-  <div class="grid">
-    <div class="f-item">${h_check('brainEchoDone','腦波(Brain Echo)已檢查')}</div>
-    ${h_field('brainEchoDate','檢查日期',{placeholder:'1140308'})}
-  </div>
-  ${h_textarea('brainEchoResult','腦波結果')}
-  <div class="grid">
-    <div class="f-item">${h_check('mriDone','MRI 已檢查')}</div>
-    ${h_field('mriDate','檢查日期')}
-  </div>
-  ${h_textarea('mriResult','MRI 結果')}
-  <div class="grid">
-    <div class="f-item">${h_check('eegDone','EEG 已檢查')}</div>
-    ${h_field('eegDate','檢查日期')}
-  </div>
-  ${h_textarea('eegResult','EEG 結果')}`;
+  ${h_textarea('diagnosis','特別狀況備註(選填,不需要精確診斷字眼)',CHIPS_NOTES)}
+  <details class="subdetails"><summary>精確數值(選填,需要時再填)</summary>
+    <div class="grid3" style="margin-top:8px;">
+      ${h_field('chronoAgeDays','生理年齡',{type:'number',unit:'天'})}
+      ${h_field('pma','月經後孕齡(PMA)',{unit:'週',placeholder:'33+3'})}
+      ${h_field('ga','懷孕週數(GA)',{unit:'週'})}
+    </div>
+    <div class="grid3">
+      ${h_field('birthWeight','出生體重',{type:'number',unit:'公克'})}
+      ${h_field('apgar1','Apgar(1分鐘)',{type:'number',unit:'分'})}
+      ${h_field('apgar5','Apgar(5分鐘)',{type:'number',unit:'分'})}
+    </div>
+    <div class="grid">
+      ${h_choice('deliveryMode','分娩方式',['自然產','剖腹產'])}
+    </div>
+    ${h_multi('resus','急救處置',OPT_RESUS)}
+    ${h_textarea('brainEchoResult','腦部檢查結果(選填)')}
+  </details>`;
 }
 
 function buildFeeding(){
@@ -341,28 +299,21 @@ function buildFeeding(){
   ${h_textarea('hyoidDesc','舌骨動作描述',CHIPS_HYOID)}
   ${h_multi('rhythm','吸吮-吞嚥-呼吸協調表現',OPT_RHYTHM)}
   <div class="subhead">喝奶表現</div>
-  <div class="f-item">${h_check('byMouth','由口進食')}</div>
-  <div class="grid">
-    ${h_field('feedEff','進食效率',{type:'number',unit:'mL/分鐘'})}
-    ${h_field('nsRate','營養吸吮(NS)節律',{unit:'次/每回合'})}
-    ${h_field('nnsRate','非營養吸吮(NNS)節律',{unit:'次/每回合'})}
-  </div>
-  <div class="f-item">${h_check('ogNg','OG/NG 進食')}</div>
   ${h_textarea('feedDesc','喝奶表現描述',CHIPS_FEEDING)}
-  ${h_choice('suckPower','吸吮力',OPT_SUCKPOWER,true)}`;
+  ${h_choice('suckPower','吸吮力',OPT_SUCKPOWER,true)}
+  <details class="subdetails"><summary>精確數值(選填)</summary>
+    <div class="grid" style="margin-top:8px;">
+      ${h_field('feedEff','進食效率',{type:'number',unit:'mL/分鐘'})}
+      ${h_field('nsRate','營養吸吮(NS)節律',{unit:'次/每回合'})}
+      ${h_field('nnsRate','非營養吸吮(NNS)節律',{unit:'次/每回合'})}
+    </div>
+  </details>`;
 }
 
 function buildNeuromotor(){
   return `
   ${h_choice('rom','關節活動度',OPT_ROM,true)}
   ${h_textarea('romDesc','受限部位描述')}
-  <div class="subhead">French Angles</div>
-  <div class="grid">
-    ${h_field('scarfSign','Scarf Sign',{type:'number',unit:'度'})}
-    ${h_field('healToEar','Heal to Ear',{type:'number',unit:'度'})}
-    ${h_field('poplitealAngle','Popliteal Angle',{type:'number',unit:'度'})}
-    ${h_field('legAbduction','Leg Abduction',{type:'number',unit:'度'})}
-  </div>
   <div class="subhead">肌肉張力</div>
   <div class="tri-row-wrap">
     ${h_tri('armResistance','Arm Resistance')}
@@ -377,10 +328,25 @@ function buildNeuromotor(){
     ${h_tri('maintainMidline','維持正中姿勢')}
     ${h_tri('headLag','頭部下垂')}
   </div>
-  <div class="grid">
-    ${h_choice('toneLevel','張力等級',OPT_TONELEVEL)}
+  ${h_choice('toneLevel','張力等級',OPT_TONELEVEL)}
+  <div class="subhead">姿勢/動作表現</div>
+  ${h_choice('posturePerf','姿勢表現',OPT_POSTUREPERF,true)}
+  ${h_textarea('postureDesc','姿勢描述',CHIPS_POSTURE)}
+  ${h_textarea('limbDesc','四肢動作描述',CHIPS_LIMB)}
+  ${h_choice('activityLevel','活動力',OPT_ACTIVITY,true)}
+  <details class="subdetails"><summary>精確角度數值(選填)</summary>
+    <div class="grid" style="margin-top:8px;">
+      ${h_field('scarfSign','Scarf Sign',{type:'number',unit:'度'})}
+      ${h_field('healToEar','Heel to Ear',{type:'number',unit:'度'})}
+      ${h_field('poplitealAngle','Popliteal Angle',{type:'number',unit:'度'})}
+      ${h_field('legAbduction','Leg Abduction',{type:'number',unit:'度'})}
+    </div>
     ${h_field('mas','MAS(Modified Ashworth Scale)')}
-  </div>
+  </details>`;
+}
+
+function buildNeurobehavior(){
+  return `
   <div class="subhead">反射</div>
   <div class="tri-row-wrap">
     ${h_tri('palmarGrasp','Palmar Grasp')}
@@ -388,38 +354,26 @@ function buildNeuromotor(){
     ${h_tri('crossedExtension','Crossed Extension')}
     ${h_tri('moro','Moro')}
   </div>
-  <div class="subhead">姿勢/動作表現</div>
-  ${h_choice('posturePerf','姿勢表現',OPT_POSTUREPERF,true)}
-  ${h_textarea('postureDesc','姿勢描述',CHIPS_POSTURE)}
-  ${h_textarea('limbDesc','四肢動作描述',CHIPS_LIMB)}
-  ${h_choice('activityLevel','活動力',OPT_ACTIVITY,true)}`;
-}
-
-function buildNeurobehavior(){
-  return `
+  <div class="subhead">呼吸與行為表現</div>
   <div class="grid">
     ${h_choice('respStable','呼吸狀況',OPT_RESPSTABLE)}
     ${h_choice('respSupport','呼吸支持',OPT_RESPSUPPORT)}
   </div>
-  <div class="subhead">行為表現</div>
   <div class="tri-row-wrap">
     ${h_tri('alertState','維持警醒狀態')}
     ${h_tri('selfRegulation','自我調節')}
   </div>
   ${h_multi('reactStim','對刺激的反應',OPT_REACTSTIM)}
   ${h_textarea('reactionDesc','對刺激反應描述',CHIPS_REACTION)}
-  <div class="subhead">視覺 / 聽覺定向表現</div>
+  <div class="subhead">視覺／聽覺定向表現</div>
   <div class="tri-row-wrap">
     ${h_tri('visualFixation','注視 Fixation')}
     ${h_tri('visualTracking','追視 Tracking')}
     ${h_tri('auditoryStartle','Auditory Startle')}
     ${h_tri('auditoryTracking','聽覺追蹤 Tracking')}
   </div>
-  ${h_multi('trackVia','透過轉動',OPT_TRACKVIA)}`;
-}
-
-function buildEnv(){
-  return `
+  ${h_multi('trackVia','透過轉動',OPT_TRACKVIA)}
+  <div class="subhead">環境</div>
   ${h_choice('envType','環境',OPT_ENVTYPE,true)}
   <div class="tri-row-wrap">
     ${h_tri('visualStim','視覺刺激')}
@@ -429,14 +383,7 @@ function buildEnv(){
   </div>`;
 }
 
-function buildChief(){
-  return `
-  ${h_multi('chiefProb','主要問題',OPT_CHIEFPROB)}
-  ${h_multi('sensAbnormalType','(若勾選口腔感覺異常) 敏感 / 反應遲鈍',OPT_SENSABNORMAL)}
-  ${h_textarea('chiefProbOther','其他說明')}`;
-}
-
-function buildGoals(){
+function buildGoalRows(){
   function row(chk,title,sub,desc){
     return `<div class="goal-row"><div class="goal-row-top">${h_check(chk,'')}<span class="goal-title">${title}</span></div>
     ${sub?`<div class="goal-sub">${sub}</div>`:''}
@@ -457,6 +404,13 @@ function buildGoals(){
 
 function buildPlan(){
   return `
+  <div class="subhead">觀察到的問題</div>
+  ${h_multi('chiefProb','主要問題',OPT_CHIEFPROB)}
+  ${h_multi('sensAbnormalType','(若勾選口腔感覺異常) 敏感 / 反應遲鈍',OPT_SENSABNORMAL)}
+  ${h_textarea('chiefProbOther','其他說明')}
+  <div class="subhead">想加強的目標</div>
+  ${buildGoalRows()}
+  <div class="subhead">可以做的活動</div>
   ${h_multi('txPlan','治療計畫',OPT_TXPLAN)}
   ${h_multi('stretchSub','(若勾選伸展活動) 部位',OPT_STRETCHSUB)}
   ${h_multi('oralMotorPlanSub','(若勾選口部動作誘發) 部位',OPT_ORALMOTORSUB)}
@@ -465,32 +419,30 @@ function buildPlan(){
 
 function buildSuggest(){
   return `
-  <div class="f-item">${h_check('goalAchieved','目標達成,結案')}</div>
+  <div class="f-item">${h_check('goalAchieved','這個階段目標達成了')}</div>
   <div class="grid">
     <div class="f-item">${h_check('followUp','需要追蹤')}</div>
-    ${h_field('followUpMonths','追蹤月數',{type:'number',unit:'個月後回門診'})}
+    ${h_field('followUpMonths','追蹤月數',{type:'number',unit:'個月後回診'})}
   </div>
-  <div class="f-item">${h_check('edu','衛教')}</div>
+  <div class="f-item">${h_check('edu','有衛教內容')}</div>
   ${h_textarea('eduDesc','衛教內容')}`;
 }
 
 /* ---------------- 狀態管理 ---------------- */
-const STORAGE_KEY = 'nbot_draft_v1';
+const STORAGE_KEY = 'nbot_draft_v2';
 let state = {};
 function loadState(){ try{ state = JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}'); }catch(e){ state = {}; } }
 
-/* 常用詞(自訂)儲存 - 與病人草稿分開,長期保存 */
-const CUSTOM_CHIPS_KEY = 'nbot_custom_chips_v1';
+const CUSTOM_CHIPS_KEY = 'nbot_custom_chips_v2';
 let customChipsStore = {};
 function loadCustomChips(){ try{ customChipsStore = JSON.parse(localStorage.getItem(CUSTOM_CHIPS_KEY)||'{}'); }catch(e){ customChipsStore = {}; } }
 function saveCustomChips(){ localStorage.setItem(CUSTOM_CHIPS_KEY, JSON.stringify(customChipsStore)); }
 
-/* 病人歷史病歷紀錄儲存(以姓名+出生日期為索引) */
-const PATIENT_STORE_KEY = 'nbot_patient_records_v1';
+const PATIENT_STORE_KEY = 'nbot_case_records_v2';
 let patientStore = {};
 function loadPatientStore(){ try{ patientStore = JSON.parse(localStorage.getItem(PATIENT_STORE_KEY)||'{}'); }catch(e){ patientStore = {}; } }
 function savePatientStore(){ localStorage.setItem(PATIENT_STORE_KEY, JSON.stringify(patientStore)); }
-function patientKeyOf(name, dob){ return (name||'').trim() + '|' + (dob||'').trim(); }
+function patientKeyOf(code){ return (code||'').trim(); }
 let lastPromptedKey = null;
 
 function saveState(){
@@ -499,11 +451,9 @@ function saveState(){
   if(ind) ind.textContent = '已儲存於本機 ' + new Date().toLocaleTimeString('zh-TW',{hour12:false});
   updatePatientMatchNote();
 }
-/* 僅在「複製病歷全文/下載PDF」等病歷完成的時間點,才把目前內容存成該病人的歷史紀錄。
-   若每次打字都存,會造成剛輸入姓名/出生日期的新病人也被誤判成「有歷史紀錄」。 */
 function snapshotPatientRecord(){
-  if(!state.name || !state.dob) return;
-  const key = patientKeyOf(state.name, state.dob);
+  if(!state.caseCode) return;
+  const key = patientKeyOf(state.caseCode);
   patientStore[key] = { savedAt: new Date().toLocaleString('zh-TW',{hour12:false}), data: JSON.parse(JSON.stringify(state)) };
   savePatientStore();
   updatePatientMatchNote();
@@ -511,25 +461,25 @@ function snapshotPatientRecord(){
 function updatePatientMatchNote(){
   const noteEl = document.getElementById('patientMatchNote');
   if(!noteEl) return;
-  if(!state.name || !state.dob){ noteEl.textContent=''; return; }
-  const rec = patientStore[patientKeyOf(state.name, state.dob)];
-  noteEl.textContent = rec ? ('ℹ️ 找到此病人歷史紀錄,上次儲存於 '+rec.savedAt+'。點右上方「載入此病人上次病歷」可帶入。') : '';
+  if(!state.caseCode){ noteEl.textContent=''; return; }
+  const rec = patientStore[patientKeyOf(state.caseCode)];
+  noteEl.textContent = rec ? ('ℹ️ 找到這個代號上次的記錄,儲存於 '+rec.savedAt+'。點右上方「載入這個代號上次的記錄」可帶入。') : '';
 }
 function tryAutoLoadPatient(auto){
-  const key = patientKeyOf(state.name, state.dob);
-  if(!state.name || !state.dob){ if(!auto) alert('請先輸入姓名與出生日期,才能查詢歷史紀錄。'); return; }
+  const key = patientKeyOf(state.caseCode);
+  if(!state.caseCode){ if(!auto) alert('請先輸入代號,才能查詢之前的記錄。'); return; }
   const rec = patientStore[key];
-  if(!rec){ if(!auto) alert('查無此病人的歷史病歷紀錄。'); return; }
+  if(!rec){ if(!auto) alert('查無這個代號之前的記錄。'); return; }
   if(auto && lastPromptedKey===key) return;
   lastPromptedKey = key;
-  const ok = confirm('找到「'+state.name+'」(出生日期:'+state.dob+')於 '+rec.savedAt+' 儲存的病歷紀錄,是否要帶入作為這次紀錄的起始內容?\n(目前表單已輸入的內容將會被覆蓋)');
+  const ok = confirm('找到「'+state.caseCode+'」於 '+rec.savedAt+' 儲存的記錄,是否要帶入作為這次的起始內容?\n(目前已輸入的內容將會被覆蓋)');
   if(ok){
-    const keepName = state.name, keepDob = state.dob;
+    const keepCode = state.caseCode;
     state = JSON.parse(JSON.stringify(rec.data));
-    state.name = keepName; state.dob = keepDob;
+    state.caseCode = keepCode;
     state.assessDate = ''; state.therapistTime = '';
     saveState(); refreshUI();
-    showToast('已帶入上次病歷內容,請確認並更新本次評估結果');
+    showToast('已帶入上次的記錄,請確認並更新這次的內容');
   }
 }
 function autoGrow(el){ el.style.height='auto'; el.style.height=(el.scrollHeight+2)+'px'; }
@@ -575,81 +525,57 @@ function clearAll(){
   document.getElementById('exportPanel').style.display='none';
 }
 
-/* ---------------- 匯出病歷全文 ---------------- */
+/* ---------------- 整理成一段話 ---------------- */
 function mark(val, options, multi){
   return options.map(o => ((multi ? (Array.isArray(val)&&val.includes(o)) : val===o) ? '■' : '□') + o).join(' ');
 }
 function composeExportText(){
   const s = state; const L = [];
   const add = (x='')=>L.push(x);
-  add(`復健醫學部 職能治療新生兒 ${mark(s.noteType,['初評','進展','結案'])} 病歷紀錄`);
+  const noteType = s.noteType==='進展' ? '追蹤記錄' : (s.noteType==='結案' ? '階段小結' : '第一次記錄');
+  add(`早療隨手記・新生兒版(${noteType})`);
   add('');
-  add(`病人姓名:${s.name||''}　　出生日期:${s.dob||''}　　性別:${s.sex||''}`);
+  add(`代號:${s.caseCode||''}　　性別:${s.sex||''}　　出生狀況:${s.termType||''}`);
+  add(`記錄日期:${s.assessDate||''}`);
+  add(`備註:${s.diagnosis||''}`);
+  if(s.chronoAgeDays||s.pma||s.ga||s.birthWeight||s.apgar1||s.apgar5||s.deliveryMode||(Array.isArray(s.resus)&&s.resus.length)||s.brainEchoResult){
+    add(`精確數值:生理年齡${s.chronoAgeDays||''}天　PMA${s.pma||''}週　GA${s.ga||''}週　出生體重${s.birthWeight||''}公克　Apgar ${s.apgar1||''}/${s.apgar5||''}分`);
+    if(s.deliveryMode) add(`　分娩方式:${s.deliveryMode}`);
+    if(Array.isArray(s.resus)&&s.resus.length) add(`　急救處置:${mark(s.resus,OPT_RESUS,true)}`);
+    if(s.brainEchoResult) add(`　腦部檢查:${s.brainEchoResult}`);
+  }
   add('');
-  add('一、基本資料');
-  add(`評估日期:${s.assessDate||''}`);
-  add(`生理年齡(Chronological Age):${s.chronoAgeDays||''} 天　　月經後孕齡(PMA):${s.pma||''} 週`);
-  add(`母親之孕產史:孕次G ${s.gG||''}　產次P ${s.gP||''}　流產次SA ${s.gSA||''}　AA ${s.gAA||''}　E ${s.gE||''}`);
-  add(`母親此次胎數:${mark(s.twinType,['單胞胎','雙胞胎','其他'])}${s.twinOther?'('+s.twinOther+')':''}　　胎序:${mark(s.birthOrder,['A','B','其他'])}${s.birthOrderOther?'('+s.birthOrderOther+')':''}`);
-  add(`診斷:${s.diagnosis||''}`);
-  add(`其他醫療問題:${s.otherMedicalProblems||''}`);
-  add('');
-  add('二、出生史');
-  add(mark(s.termType,['足月產','早產']));
-  add(`懷孕週數(GA):${s.ga||''} 週,出生體重:${s.birthWeight||''} 公克`);
-  add(`分娩方式:${mark(s.deliveryMode,['自然產','剖腹產'])}`);
-  add(`Apgar Score:${s.apgar1||''} 分(1分鐘), ${s.apgar5||''} 分(5分鐘), ${s.apgar10||''} 分(10分鐘)`);
-  add(`急救處置:${mark(s.resus,OPT_RESUS,true)}${(Array.isArray(s.resus)&&s.resus.includes('其他'))?('('+(s.resusOther||'')+')'):''}`);
-  add('腦部檢查結果:');
-  add(`　${s.brainEchoDone?'■':'□'}腦波:檢查日期:${s.brainEchoDate||''}　結果:${s.brainEchoResult||''}`);
-  add(`　${s.mriDone?'■':'□'}MRI:檢查日期:${s.mriDate||''}　結果:${s.mriResult||''}`);
-  add(`　${s.eegDone?'■':'□'}EEG:檢查日期:${s.eegDate||''}　結果:${s.eegResult||''}`);
-  add('');
-  add('三、職能治療評估');
-  add('1.功能性進食表現評估');
+  add('口腔動作與餵食');
   add(`口腔結構:${mark(s.oralStructure,OPT_ORALSTRUCT)}${s.oralStructureDesc?'　描述:'+s.oralStructureDesc:''}`);
   add(`口腔感覺系統:${mark(s.oralSensation,OPT_ORALSENS,true)}`);
   add(`口部反射:Rooting:${s.rooting||'_'}　Suckling:${s.suckling||'_'}　Biting:${s.biting||'_'}　Gagging:${s.gagging||'_'}　Swallowing:${s.swallowing||'_'}`);
-  add('口部動作控制:');
-  add(`　舌頭動作:${mark(s.tongue,OPT_MOTORCTRL)}${s.tongueDesc?'　描述:'+s.tongueDesc:''}`);
-  add(`　下頷動作:${mark(s.jaw,OPT_MOTORCTRL)}${s.jawDesc?'　描述:'+s.jawDesc:''}`);
-  add(`　嘴唇動作:${mark(s.lip,OPT_MOTORCTRL)}${s.lipDesc?'　描述:'+s.lipDesc:''}`);
-  add(`　舌骨動作:${mark(s.hyoid,OPT_MOTORCTRL)}${s.hyoidDesc?'　描述:'+s.hyoidDesc:''}`);
+  add(`口部動作控制:舌頭:${mark(s.tongue,OPT_MOTORCTRL)}${s.tongueDesc?'('+s.tongueDesc+')':''}　下頷:${mark(s.jaw,OPT_MOTORCTRL)}${s.jawDesc?'('+s.jawDesc+')':''}`);
+  add(`　嘴唇:${mark(s.lip,OPT_MOTORCTRL)}${s.lipDesc?'('+s.lipDesc+')':''}　舌骨:${mark(s.hyoid,OPT_MOTORCTRL)}${s.hyoidDesc?'('+s.hyoidDesc+')':''}`);
   add(`吸吮-吞嚥-呼吸協調表現:${mark(s.rhythm,OPT_RHYTHM,true)}`);
-  add(`喝奶表現:${s.byMouth?'■':'□'}由口進食,進食效率:${s.feedEff||''} mL/分鐘${s.feedDesc?'　描述:'+s.feedDesc:''}`);
-  add(`　營養吸吮(NS)節律:${s.nsRate||''} 次/每回合`);
-  add(`　${s.ogNg?'■':'□'}OG/NG進食`);
-  add(`　非營養吸吮(NNS)節律:${s.nnsRate||''} 次/每回合`);
-  add(`　吸吮力:${mark(s.suckPower,OPT_SUCKPOWER)}`);
+  add(`喝奶表現:${s.feedDesc||''}　吸吮力:${mark(s.suckPower,OPT_SUCKPOWER)}`);
+  if(s.feedEff||s.nsRate||s.nnsRate) add(`　進食效率:${s.feedEff||''}mL/分鐘　NS節律:${s.nsRate||''}　NNS節律:${s.nnsRate||''}`);
   add('');
-  add('2.神經動作系統評估');
+  add('肌肉張力與姿勢');
   add(`關節活動度:${mark(s.rom,OPT_ROM)}${s.romDesc?'　描述:'+s.romDesc:''}`);
-  add(`French angles: Scarf Sign:${s.scarfSign||''}度　Heal to Ear:${s.healToEar||''}度　Popliteal Angle:${s.poplitealAngle||''}度　Leg Abduction:${s.legAbduction||''}度`);
   add(`肌肉張力:Arm Resistance:${s.armResistance||'_'}　Leg Resistance:${s.legResistance||'_'}　Arm Recoil:${s.armRecoil||'_'}　Leg Recoil:${s.legRecoil||'_'}`);
-  add(`姿勢張力:彎曲張力:${s.flexionTone||'_'}　伸直張力:${s.extensionTone||'_'}　維持正中姿勢:${s.maintainMidline||'_'}　頭部下垂:${s.headLag||'_'}`);
-  add(`　${mark(s.toneLevel,OPT_TONELEVEL)}　MAS:${s.mas||''}`);
-  add(`反射:Palmar Grasp:${s.palmarGrasp||'_'}　Plantar Grasp:${s.plantarGrasp||'_'}　Crossed Extension:${s.crossedExtension||'_'}　Moro:${s.moro||'_'}`);
+  add(`姿勢張力:彎曲張力:${s.flexionTone||'_'}　伸直張力:${s.extensionTone||'_'}　維持正中姿勢:${s.maintainMidline||'_'}　頭部下垂:${s.headLag||'_'}　張力等級:${mark(s.toneLevel,OPT_TONELEVEL)}`);
   add(`姿勢/動作表現:${mark(s.posturePerf,OPT_POSTUREPERF)}${s.postureDesc?'　描述:'+s.postureDesc:''}`);
-  add(`　四肢動作,描述:${s.limbDesc||''}`);
-  add(`活動力:${mark(s.activityLevel,OPT_ACTIVITY)}`);
+  add(`　四肢動作:${s.limbDesc||''}　活動力:${mark(s.activityLevel,OPT_ACTIVITY)}`);
+  if(s.scarfSign||s.healToEar||s.poplitealAngle||s.legAbduction||s.mas) add(`　精確角度:Scarf Sign${s.scarfSign||''}度　Heel to Ear${s.healToEar||''}度　Popliteal${s.poplitealAngle||''}度　Leg Abduction${s.legAbduction||''}度　MAS:${s.mas||''}`);
   add('');
-  add('3.神經行為表現評估');
+  add('反射與神經行為');
+  add(`反射:Palmar Grasp:${s.palmarGrasp||'_'}　Plantar Grasp:${s.plantarGrasp||'_'}　Crossed Extension:${s.crossedExtension||'_'}　Moro:${s.moro||'_'}`);
   add(`呼吸狀況:${mark(s.respStable,OPT_RESPSTABLE)}　呼吸支持:${mark(s.respSupport,OPT_RESPSUPPORT)}`);
   add(`行為表現:維持警醒狀態:${s.alertState||'_'}　自我調節:${s.selfRegulation||'_'}`);
   add(`對刺激的反應:${mark(s.reactStim,OPT_REACTSTIM,true)}${s.reactionDesc?'　描述:'+s.reactionDesc:''}`);
-  add(`視覺定向表現:注視:${s.visualFixation||'_'}　追視:${s.visualTracking||'_'}`);
-  add(`聽覺定向表現:auditory startle:${s.auditoryStartle||'_'}　聽覺追蹤:${s.auditoryTracking||'_'}　透過轉動:${mark(s.trackVia,OPT_TRACKVIA,true)}`);
+  add(`視覺定向:注視:${s.visualFixation||'_'}　追視:${s.visualTracking||'_'}　聽覺定向:startle:${s.auditoryStartle||'_'}　聽覺追蹤:${s.auditoryTracking||'_'}　透過轉動:${mark(s.trackVia,OPT_TRACKVIA,true)}`);
+  add(`環境:${mark(s.envType,OPT_ENVTYPE)}　視覺刺激:${s.visualStim||'_'}　聽覺刺激:${s.auditoryStimEnv||'_'}　光線控制:${s.lightControl||'_'}　聲量控制:${s.soundControl||'_'}`);
   add('');
-  add('4.環境評估');
-  add(mark(s.envType,OPT_ENVTYPE));
-  add(`環境刺激:視覺刺激:${s.visualStim||'_'}　聽覺刺激:${s.auditoryStimEnv||'_'}　光線控制:${s.lightControl||'_'}　聲量控制:${s.soundControl||'_'}`);
-  add('');
-  add('四、主要問題');
-  add(mark(s.chiefProb,OPT_CHIEFPROB,true));
+  add('想到的方向');
+  add(`觀察到的問題:${mark(s.chiefProb,OPT_CHIEFPROB,true)}`);
   if(Array.isArray(s.chiefProb)&&s.chiefProb.includes('口腔感覺異常')) add(`　(${mark(s.sensAbnormalType,OPT_SENSABNORMAL,true)})`);
   if(s.chiefProbOther) add(`　其他:${s.chiefProbOther}`);
-  add('');
-  add('五、治療目標');
+  add('想加強的目標:');
   add(`${s.goalRom?'■':'□'}增加關節角度${s.goalRomDesc?',描述:'+s.goalRomDesc:''}`);
   add(`${s.goalTone?'■':'□'}符合年齡的肌肉張力${s.goalToneDesc?',描述:'+s.goalToneDesc:''}`);
   add(`${s.goalPosture?'■':'□'}促進姿勢控制${s.goalPostureDesc?',描述:'+s.goalPostureDesc:''}`);
@@ -660,19 +586,18 @@ function composeExportText(){
   add(`${s.goalOrient?'■':'□'}促進${mark(s.goalOrientSub,OPT_ORIENTSUB,true)}定向行為${s.goalOrientDesc?',描述:'+s.goalOrientDesc:''}`);
   add(`${s.goalSelfReg?'■':'□'}促進自我調節${s.goalSelfRegDesc?',描述:'+s.goalSelfRegDesc:''}`);
   add(`${s.goalOther?'■':'□'}其他${s.goalOtherDesc?':'+s.goalOtherDesc:''}`);
-  add('');
-  add('六、治療計畫');
+  add('可以做的活動:');
   add(mark(s.txPlan,OPT_TXPLAN,true));
   if(Array.isArray(s.txPlan)&&s.txPlan.includes('伸展活動')) add(`　伸展活動部位:${mark(s.stretchSub,OPT_STRETCHSUB,true)}`);
   if(Array.isArray(s.txPlan)&&s.txPlan.includes('口部動作誘發')) add(`　口部動作誘發部位:${mark(s.oralMotorPlanSub,OPT_ORALMOTORSUB,true)}`);
   if(s.txPlanOther) add(`　其他:${s.txPlanOther}`);
   add('');
-  add('七、建議');
-  add(`${s.goalAchieved?'■':'□'}目標達成,結案`);
-  add(`${s.followUp?'■':'□'}需要追蹤,${s.followUpMonths||''} 個月後回門診追蹤`);
+  add('後續安排');
+  add(`${s.goalAchieved?'■':'□'}這個階段目標達成了`);
+  add(`${s.followUp?'■':'□'}需要追蹤,${s.followUpMonths||''} 個月後回診追蹤`);
   add(`${s.edu?'■':'□'}衛教:${s.eduDesc||''}`);
   add('');
-  add(`職能治療師:${s.therapist||''}　　時間:${s.therapistTime||''}`);
+  add(`記錄者:${s.therapist||''}　　時間:${s.therapistTime||''}`);
   return L.join('\n');
 }
 function showToast(msg){
@@ -685,7 +610,7 @@ function downloadPDF(){
   snapshotPatientRecord();
   const txt = composeExportText();
   const area = document.getElementById('printArea');
-  const title = '復健醫學部 職能治療新生兒病歷紀錄' + (state.name ? '　'+state.name : '');
+  const title = '早療隨手記・新生兒版' + (state.caseCode ? '　'+state.caseCode : '');
   area.innerHTML = '';
   const h2 = document.createElement('h2');
   h2.style.cssText = 'font-family:inherit;margin:0 0 12px;';
@@ -705,7 +630,7 @@ async function doExport(){
   document.getElementById('exportPanel').scrollIntoView({behavior:'smooth', block:'start'});
   try{
     await navigator.clipboard.writeText(txt);
-    showToast('已複製到剪貼簿,可直接貼到醫院系統');
+    showToast('已複製到剪貼簿,可以自己貼到正式系統');
   }catch(e){
     box.focus(); box.select();
     showToast('已選取文字,請按 Ctrl+C 手動複製');
@@ -715,13 +640,9 @@ async function doExport(){
 /* ---------------- 初始化 ---------------- */
 function buildAll(){
   document.getElementById('sec-basic').innerHTML = buildBasicInfo();
-  document.getElementById('sec-birth').innerHTML = buildBirthHistory();
   document.getElementById('sec-feeding').innerHTML = buildFeeding();
   document.getElementById('sec-neuromotor').innerHTML = buildNeuromotor();
   document.getElementById('sec-neurobehavior').innerHTML = buildNeurobehavior();
-  document.getElementById('sec-env').innerHTML = buildEnv();
-  document.getElementById('sec-chief').innerHTML = buildChief();
-  document.getElementById('sec-goals').innerHTML = buildGoals();
   document.getElementById('sec-plan').innerHTML = buildPlan();
   document.getElementById('sec-suggest').innerHTML = buildSuggest();
 }
@@ -793,7 +714,7 @@ document.addEventListener('DOMContentLoaded', function(){
       if(el.tagName==='TEXTAREA'){ autoGrow(el); syncChipsForField(id, el.value); }
     }
     saveState();
-    if(id==='name' || id==='dob'){ tryAutoLoadPatient(true); }
+    if(id==='caseCode'){ tryAutoLoadPatient(true); }
   });
 
   document.getElementById('btnExport').addEventListener('click', doExport);
