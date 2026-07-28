@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>嬰幼兒早療職能治療病歷</title>
+<style>
+  :root{
+    --bg:#f7f4ef; --card:#ffffff; --text:#2a1f14; --muted:#7a6a57; --border:#e6dcc9;
+    --accent:#b45309; --accent2:#d97706; --accent-contrast:#ffffff; --chip-bg:#f3ead9; --chip-active:#b45309;
+    --danger:#c0392b; --input-bg:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#181410; --card:#221b14; --text:#f0e6d6; --muted:#b3a48c; --border:#3a2f20; --chip-bg:#2b2115; --input-bg:#1c1710; }
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.5;padding-bottom:60px;}
+  .wrap{max-width:900px;margin:0 auto;padding:0 12px;}
+  .pagenav{font-size:11.5px;text-align:center;padding:6px 0;color:var(--muted);}
+  .pagenav a{color:var(--muted);text-decoration:none;padding:2px 4px;}
+  .pagenav a:hover{color:var(--accent2);text-decoration:underline;}
+  header.topbar{position:sticky;top:0;z-index:20;background:var(--accent);color:var(--accent-contrast);padding:10px 0;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+  header.topbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;}
+  header.topbar h1{font-size:16px;margin:0;font-weight:700;white-space:nowrap;}
+  .topbtns{display:flex;gap:6px;flex-wrap:wrap;}
+  .topbtns button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 10px;font-size:12.5px;cursor:pointer;white-space:nowrap;}
+  .topbtns button:active{background:rgba(255,255,255,.3);}
+  .save-indicator{font-size:11px;opacity:.85;width:100%;text-align:right;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;margin:12px 0;overflow:hidden;}
+  .card > summary, .card-header{padding:12px 14px;font-weight:700;font-size:14.5px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;}
+  .card > summary::-webkit-details-marker{display:none;}
+  .card > summary::after{content:'▾';color:var(--muted);transition:transform .15s;}
+  details:not([open]) > summary::after{transform:rotate(-90deg);}
+  .card-body{padding:6px 14px 16px;}
+  .patient-card{padding:14px;}
+  .patient-card h1{font-size:15px;margin:0 0 10px;}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px 12px;}
+  @media (max-width:560px){ .grid, .grid3{grid-template-columns:1fr 1fr;} }
+  .subhead{font-weight:700;font-size:13px;color:var(--accent2);margin:14px 0 6px;border-left:3px solid var(--accent2);padding-left:8px;}
+  .f-item{display:flex;flex-direction:column;gap:4px;margin:6px 0;font-size:13px;}
+  .f-item.full{grid-column:1/-1;}
+  .f-label{color:var(--muted);font-size:12.5px;}
+  .f-label-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+  .f-input-wrap{display:flex;align-items:center;gap:6px;}
+  input[type=text],input[type=number],textarea{
+    background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:8px;
+    padding:8px 10px;font-size:14px;width:100%;font-family:inherit;
+  }
+  textarea{resize:vertical;min-height:38px;}
+  textarea.large{min-height:90px;}
+  .f-unit{color:var(--muted);font-size:12.5px;white-space:nowrap;}
+  .mini-btn{background:var(--chip-bg);border:1px solid var(--border);color:var(--accent2);border-radius:7px;padding:4px 9px;font-size:11.5px;cursor:pointer;white-space:nowrap;}
+  .mini-btn:active{background:var(--accent2);color:#fff;}
+  .btnrow{display:flex;gap:6px;flex-wrap:wrap;}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+  .chip{background:var(--chip-bg);border:1px solid var(--border);color:var(--text);border-radius:16px;padding:5px 11px;font-size:12px;cursor:pointer;}
+  .chip.active{background:var(--chip-active);color:#fff;border-color:var(--chip-active);}
+  .chip-pill{display:inline-flex;align-items:stretch;border-radius:16px;overflow:hidden;border:1px solid var(--border);}
+  .chip-pill .chip{border:none;border-radius:0;}
+  .chip-del{border:none;background:var(--chip-bg);color:var(--muted);padding:0 9px;cursor:pointer;font-size:13px;line-height:1;}
+  .chip-del:hover{background:var(--danger);color:#fff;}
+  .chip-add{border-style:dashed;background:transparent;color:var(--accent2);}
+  .btn-group{display:flex;flex-wrap:wrap;gap:6px;}
+  .btn-group button{background:var(--chip-bg);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 11px;font-size:12.5px;cursor:pointer;}
+  .btn-group button.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .btn-group.tri button{min-width:34px;font-weight:700;}
+  .tri-item{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:5px 0;font-size:13px;padding:4px 0;border-bottom:1px dashed var(--border);}
+  .tri-item:last-child{border-bottom:none;}
+  .tri-label{color:var(--text);font-size:13px;}
+  .tri-row-wrap{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;}
+  @media (max-width:560px){ .tri-row-wrap{grid-template-columns:1fr;} }
+  .chk-item{display:flex;align-items:center;gap:6px;font-size:13px;padding:4px 0;}
+  .chk-item input{width:16px;height:16px;flex-shrink:0;}
+  .checklist-row{display:flex;align-items:center;gap:8px;padding:4px 0;flex-wrap:wrap;border-bottom:1px dashed var(--border);}
+  .checklist-row:last-child{border-bottom:none;}
+  .checklist-row .chk-item{flex:0 0 auto;min-width:200px;}
+  .checklist-desc{flex:1;min-width:160px;}
+  .note{font-size:11.5px;color:var(--muted);margin:4px 0 2px;}
+  #exportPanel{display:none;}
+  #exportBox{width:100%;min-height:340px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;white-space:pre;}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a1f14;color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;z-index:100;opacity:0;transition:opacity .2s;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:90vw;}
+  .toast.show{opacity:1;}
+  .privacy-note{font-size:11px;color:var(--muted);text-align:center;padding:10px 0 0;}
+  .print-only{display:none;}
+  @media print{
+    body *{ visibility:hidden; }
+    #printArea, #printArea *{ visibility:visible; }
+    #printArea{ position:absolute; left:0; top:0; width:100%; display:block !important; padding:24px; }
+    #printArea pre{ white-space:pre-wrap; font-family:ui-monospace,Consolas,"Courier New",monospace; font-size:12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="pagenav">
+  <a href="兒童早療職能治療病歷.html">🧒 兒童早療(1-6歲)</a> ·
+  <a href="嬰幼兒早療職能治療病歷.html">👶 嬰幼兒早療(1歲以下)</a> ·
+  <a href="新生兒職能治療病歷.html">🧸 新生兒(NICU)</a>
+</div>
+
+<header class="topbar">
+  <div class="wrap">
+    <h1>👶 嬰幼兒早療職能治療病歷</h1>
+    <div class="topbtns">
+      <button id="btnExport">📋 複製病歷全文</button>
+      <button id="btnClear">🗑 清空重填</button>
+    </div>
+    <div class="save-indicator" id="saveIndicator">尚未儲存</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="card patient-card">
+    <div class="f-label-row" style="margin-bottom:8px;">
+      <h1 style="margin:0;">病人資料</h1>
+      <button class="mini-btn" id="btnLoadPatient">🔎 載入此病人上次病歷</button>
+    </div>
+    <div class="grid3">
+      <div class="f-item"><span class="f-label">病人姓名</span><input data-field="name" type="text" placeholder="去識別化代號/姓名" /></div>
+      <div class="f-item"><span class="f-label">出生日期</span><input data-field="dob" type="text" placeholder="113-05-04" /></div>
+      <div class="f-item"><span class="f-label">性別</span><div class="btn-group" data-field="sex" data-mode="single"><button data-value="男">男</button><button data-value="女">女</button></div></div>
+      <div class="f-item full"><span class="f-label">病歷類型</span><div class="btn-group" data-field="formType" data-mode="single"><button data-value="初評">初評</button><button data-value="進展">進展</button><button data-value="結案">結案</button></div></div>
+    </div>
+    <div class="note" id="patientMatchNote"></div>
+  </div>
+
+  <div class="card"><div class="card-body" id="sec-header"></div></div>
+  <div id="templateArea"></div>
+
+  <div class="card patient-card">
+    <div class="grid">
+      <div class="f-item"><span class="f-label">職能治療師</span><input data-field="therapist" type="text" /></div>
+      <div class="f-item"><span class="f-label">時間</span><input data-field="therapistTime" type="text" placeholder="114年05月17日 09時00分" /></div>
+    </div>
+  </div>
+
+  <div class="card" id="exportPanel">
+    <div class="card-body">
+      <div class="f-label-row" style="margin:10px 0 6px;flex-wrap:wrap;gap:6px;">
+        <span class="f-label">病歷全文預覽(可直接全選複製,貼到醫院系統)</span>
+        <span style="display:flex;gap:6px;">
+          <button class="mini-btn" id="btnCopyAgain">再次複製</button>
+          <button class="mini-btn" id="btnDownloadPdf">📄 下載PDF</button>
+        </span>
+      </div>
+      <textarea id="exportBox" readonly></textarea>
+    </div>
+  </div>
+
+  <p class="privacy-note">※ 所有病歷內容僅儲存在本機瀏覽器(localStorage),不會上傳到任何伺服器。請於完成後盡快複製貼上至醫院正式系統。</p>
+</div>
+
+<div id="printArea" class="print-only"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------------- 選項常數 ---------------- */
+const PROBLEM_ITEMS = ['肌肉張力表現不成熟/異常','姿勢控制與穩定度不成熟/異常','肢體動作控制不成熟/異常(抗地心動作不足)','口腔動作控制不成熟/異常','進食能力不佳','口腔感覺異常','視覺/聽覺定向行為不成熟','自我調節/環境刺激調節不成熟','動作里程碑發展遲緩','其他'];
+const GOAL_ITEMS = ['促進符合年齡的肌肉張力','促進姿勢控制與穩定度','促進肢體動作控制與抗地心動作','促進口腔動作控制','促進進食表現/效率','促進感覺系統正常化','促進視覺/聽覺定向行為','促進自我調節能力','促進動作里程碑發展','其他'];
+const PLAN_ITEMS = ['治療性擺位','肢體動作誘發','口部動作誘發','非營養吸吮訓練','吸吮節律訓練','口腔感覺訓練/減敏感','定向行為訓練','臉頰/口腔按摩','嬰兒遊戲指導','親子互動/按摩指導','動作里程碑誘發活動','其他'];
+const SERVICE_CHOICE = ['直接職能治療','目前不需職能治療','諮詢職能治療','轉介治療','定期追蹤(門診)'];
+const TRI_OPT = ['+','±','-'];
+
+/* ---------------- 常用詞(中文,取材自嬰幼兒追蹤病例與新生兒範本) ---------------- */
+const CHIPS_HISTORY = ['早產,關心整體發展狀況,前來發展追蹤評估','早產兒發展追蹤評估','家長擔心動作發展較慢,前來評估','矯正年齡計算後,發展里程碑落後同年齡','足月產,無特殊病史,家長主訴整體發展狀況前來評估'];
+const CHIPS_ORAL = ['口腔感覺遲鈍/口外感覺敏感/口內感覺敏感','舌頭動作少,有少量前後動作及包覆動作,吸吮吞嚥反應可,動作不流暢','下巴後縮活動度偏低,吸吮奶嘴時力量弱','無法完全封閉奶嘴','由口餵食過程無嘔吐嗆咳,吸吞較緩慢,需協助嘟起雙頰','吸吮奶嘴時舌頭向前伸出過多,容易推出奶嘴','下巴及口周動作協調較弱,偶爾有抖動','口腔按摩、提供不同口腔感覺經驗,降低口腔敏感'];
+const CHIPS_TONE = ['全身彎曲張力不足,伸直張力過多','平躺時容易躁動不安,易過度手腳伸直,頭後仰、向後拱背','上臂抗地心動作較少,雙手少朝中線動作,多握拳少張開','姿勢不對稱,頭部多偏一側','趴姿下可維持頭部抬高45度,但有過多聳肩等代償動作','sit with hand／sit without hand／prone with hand','creeping without reciprocal movement','下肢偶有tremor,直立姿勢時頭部穩定度不足'];
+const CHIPS_REFLEX = ['評估過程可維持清醒至少30分鐘,警醒度佳,對環境刺激觀察反應佳','自我調節能力不足,容易哭泣不易安撫,連續哭泣超過五分鐘會換氣不足','對刺激的反應:活動力上升/張力上升/踢動/弓背/驚嚇/過度敏感','呼吸狀況穩定,可自行維持警醒狀態並自我調節','反射整合不良,誘發後可出現自主性動作'];
+const CHIPS_VISUAL = ['眼球追視動作尚可,朝右側較不平順','持續注視玩具的時間偏短(<2秒),容易分心','聽到聲音會主動把頭轉向聲源、並用雙眼注視','聽聲音找人臉或玩具較無法立刻找到,需持續給予刺激才能找到並注視','社交性佳,能與人良好眼神接觸、微笑(social smile, short eye contact)'];
+const CHIPS_HOME = ['可在不同姿勢下(躺姿、趴姿、坐姿)運用玩具吸引孩童抬頭和頭部轉動','刺激手中抓握不同大小玩具,帶著手揮舞、拍打或摸眼前的東西','懷抱時全身彎曲抱,讓手臂及腿部呈現向中線動作','給寶寶玩具看時左右輪流移動,讓寶寶轉動眼球和頭部追視','家長須注意孩子的情緒線索,避免過度刺激,多用全身彎曲的方式懷抱','利用生活中的社交行為(打招呼、掰掰、捉迷藏)增加互動能力'];
+
+/* ---------------- HTML 產生小工具 ---------------- */
+function esc(s){ return (s==null?'':s).toString().replace(/"/g,'&quot;'); }
+function h_field(id,label,opts={}){
+  const type=opts.type||'text'; const unit=opts.unit||''; const ph=opts.placeholder||'';
+  const full = opts.full? ' full':'';
+  return `<div class="f-item${full}"><span class="f-label">${label}</span><div class="f-input-wrap"><input data-field="${id}" type="${type}" placeholder="${esc(ph)}" />${unit?`<span class="f-unit">${unit}</span>`:''}</div></div>`;
+}
+function h_textarea(id,label,opts={}){
+  const chips = opts.chips||[];
+  const large = opts.large ? ' large' : '';
+  const builtin = chips.map(c=>({text:c,custom:false}));
+  const custom = (customChipsStore[id]||[]).map(c=>({text:c,custom:true}));
+  const all = builtin.concat(custom);
+  const chipHtml = `<div class="chips" data-chip-target="${id}">${all.map(c=>`<span class="chip-pill${c.custom?' is-custom':''}"><button type="button" class="chip" data-chip="${esc(c.text)}">${c.text}</button>${c.custom?`<button type="button" class="chip-del" data-chip-del="${esc(c.text)}" data-chip-field="${id}" title="刪除此常用詞">×</button>`:''}</span>`).join('')}<button type="button" class="chip chip-add" data-chip-add="${id}">＋新增常用詞</button></div>`;
+  return `<div class="f-item full"><div class="f-label-row"><span class="f-label">${label}</span><button type="button" class="mini-btn" data-format="${id}">整理格式</button></div><textarea data-field="${id}" rows="2" class="${large?'large':''}" placeholder="可直接輸入,或點選下方常用詞快速組合"></textarea>${chipHtml}</div>`;
+}
+function h_choice(id,label,options,full){
+  return `<div class="f-item${full?' full':''}"><span class="f-label">${label}</span><div class="btn-group" data-field="${id}" data-mode="single">${options.map(o=>`<button type="button" data-value="${esc(o)}">${o}</button>`).join('')}</div></div>`;
+}
+function h_tri(id,label){
+  return `<div class="tri-item"><span class="tri-label">${label}</span><div class="btn-group tri" data-field="${id}" data-mode="single">${TRI_OPT.map(o=>`<button type="button" data-value="${o}">${o==='-'?'−':o}</button>`).join('')}</div></div>`;
+}
+function h_check(id,label){
+  return `<label class="chk-item"><input type="checkbox" data-field="${id}" /> <span>${label}</span></label>`;
+}
+function h_checklist(prefix,items){
+  return `<div class="checklist">${items.map((label,i)=>{
+    const id = `${prefix}_${i}`;
+    return `<div class="checklist-row"><label class="chk-item"><input type="checkbox" data-field="${id}" /><span>${label}</span></label><input data-field="${id}_desc" type="text" class="checklist-desc" placeholder="描述(選填)" /></div>`;
+  }).join('')}</div>`;
+}
+
+/* ---------------- 共用表頭 ---------------- */
+function buildHeader(){
+  return `<div class="grid3">
+    ${h_field('assessDate','評估日期',{placeholder:'114年05月17日'})}
+    ${h_field('correctedAgeMonths','矯正年齡',{unit:'個月'})}
+    ${h_field('chronoAge','生理年齡',{placeholder:'選填'})}
+  </div>
+  <div class="grid">
+    ${h_choice('preterm','出生史',['足月產','早產'])}
+    ${h_field('gaWeeks','懷孕週數(GA,若早產)',{unit:'週'})}
+    ${h_field('birthWeight','出生體重',{type:'number',unit:'公克'})}
+    ${h_field('apgar','Apgar Score',{placeholder:'1分鐘/5分鐘/10分鐘'})}
+  </div>
+  ${h_textarea('diagnosis','診斷／病史',{chips:CHIPS_HISTORY})}`;
+}
+
+/* ---------------- 模板:早療評估(基本資料/家長主訴/臨床評估/問題分析/目標/計畫/衛教/建議) ---------------- */
+function buildInitialTemplate(){
+  return `
+  <details class="card" open><summary>(二)家長主訴與期待</summary><div class="card-body">
+    ${h_textarea('parentConcern','家長主訴與期待',{large:true,chips:CHIPS_HISTORY})}
+  </div></details>
+
+  <details class="card" open><summary>(三)臨床評估與觀察</summary><div class="card-body">
+    <div class="subhead">a. 口腔動作與餵食表現</div>
+    ${h_textarea('obsOral','口腔動作與餵食表現',{large:true,chips:CHIPS_ORAL})}
+
+    <div class="subhead">b. 肌肉張力與姿勢</div>
+    <div class="grid">
+      ${h_field('scarfSign','Scarf Sign',{type:'number',unit:'度'})}
+      ${h_field('healToEar','Heel to Ear',{type:'number',unit:'度'})}
+      ${h_field('poplitealAngle','Popliteal Angle',{type:'number',unit:'度'})}
+      ${h_field('legAbduction','Leg Abduction',{type:'number',unit:'度'})}
+    </div>
+    <div class="tri-row-wrap">
+      ${h_tri('armResistance','Arm Resistance')}
+      ${h_tri('legResistance','Leg Resistance')}
+      ${h_tri('flexionTone','彎曲張力')}
+      ${h_tri('extensionTone','伸直張力')}
+    </div>
+    ${h_textarea('obsTone','肌肉張力與姿勢描述',{large:true,chips:CHIPS_TONE})}
+
+    <div class="subhead">c. 反射與神經行為表現</div>
+    <div class="tri-row-wrap">
+      ${h_tri('palmarGrasp','Palmar Grasp')}
+      ${h_tri('crossedExtension','Crossed Extension')}
+      ${h_tri('moro','Moro')}
+      ${h_tri('selfRegulation','自我調節')}
+    </div>
+    ${h_textarea('obsReflex','反射與神經行為表現描述',{large:true,chips:CHIPS_REFLEX})}
+
+    <div class="subhead">d. 視聽定向與互動</div>
+    <div class="tri-row-wrap">
+      ${h_tri('visualTracking','視覺追視 Tracking')}
+      ${h_tri('auditoryTracking','聽覺追蹤 Tracking')}
+    </div>
+    ${h_textarea('obsVisual','視聽定向與互動描述',{large:true,chips:CHIPS_VISUAL})}
+  </div></details>
+
+  <details class="card"><summary>(四)問題分析及主要問題</summary><div class="card-body">
+    ${h_textarea('problemAnalysisNarrative','問題分析及主要問題(文字敘述)',{large:true})}
+    <div class="subhead">問題項目勾選</div>
+    ${h_checklist('prob',PROBLEM_ITEMS)}
+  </div></details>
+
+  <details class="card"><summary>(五)治療目標</summary><div class="card-body">
+    ${h_checklist('goalA',GOAL_ITEMS)}
+  </div></details>
+
+  <details class="card"><summary>(六)治療計畫/活動</summary><div class="card-body">
+    ${h_checklist('planA',PLAN_ITEMS)}
+  </div></details>
+
+  <details class="card"><summary>(七)居家衛教建議</summary><div class="card-body">
+    ${h_textarea('homeEducation','居家衛教建議',{large:true,chips:CHIPS_HOME})}
+  </div></details>
+
+  <details class="card"><summary>(八)療育建議</summary><div class="card-body">
+    ${h_choice('serviceChoice','服務建議',SERVICE_CHOICE,true)}
+    <div class="grid">
+      ${h_field('serviceFreq','直接職能治療頻率',{unit:'次/每週'})}
+      ${h_field('followUpMonths','回門診追蹤',{unit:'個月後'})}
+    </div>
+  </div></details>`;
+}
+
+function buildTemplateArea(){
+  document.getElementById('templateArea').innerHTML = buildInitialTemplate();
+}
+
+/* ---------------- 狀態管理 ---------------- */
+const STORAGE_KEY = 'iot_draft_v1';
+let state = {};
+function loadState(){ try{ state = JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}'); }catch(e){ state = {}; } }
+
+const CUSTOM_CHIPS_KEY = 'iot_custom_chips_v1';
+let customChipsStore = {};
+function loadCustomChips(){ try{ customChipsStore = JSON.parse(localStorage.getItem(CUSTOM_CHIPS_KEY)||'{}'); }catch(e){ customChipsStore = {}; } }
+function saveCustomChips(){ localStorage.setItem(CUSTOM_CHIPS_KEY, JSON.stringify(customChipsStore)); }
+
+const PATIENT_STORE_KEY = 'iot_patient_records_v1';
+let patientStore = {};
+function loadPatientStore(){ try{ patientStore = JSON.parse(localStorage.getItem(PATIENT_STORE_KEY)||'{}'); }catch(e){ patientStore = {}; } }
+function savePatientStore(){ localStorage.setItem(PATIENT_STORE_KEY, JSON.stringify(patientStore)); }
+function patientKeyOf(name, dob){ return (name||'').trim() + '|' + (dob||'').trim(); }
+let lastPromptedKey = null;
+
+function saveState(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  const ind = document.getElementById('saveIndicator');
+  if(ind) ind.textContent = '已儲存於本機 ' + new Date().toLocaleTimeString('zh-TW',{hour12:false});
+  updatePatientMatchNote();
+}
+function snapshotPatientRecord(){
+  if(!state.name || !state.dob) return;
+  const key = patientKeyOf(state.name, state.dob);
+  patientStore[key] = { savedAt: new Date().toLocaleString('zh-TW',{hour12:false}), data: JSON.parse(JSON.stringify(state)) };
+  savePatientStore();
+  updatePatientMatchNote();
+}
+function updatePatientMatchNote(){
+  const noteEl = document.getElementById('patientMatchNote');
+  if(!noteEl) return;
+  if(!state.name || !state.dob){ noteEl.textContent=''; return; }
+  const rec = patientStore[patientKeyOf(state.name, state.dob)];
+  noteEl.textContent = rec ? ('ℹ️ 找到此病人歷史紀錄,上次儲存於 '+rec.savedAt+'。點右上方「載入此病人上次病歷」可帶入。') : '';
+}
+function tryAutoLoadPatient(auto){
+  const key = patientKeyOf(state.name, state.dob);
+  if(!state.name || !state.dob){ if(!auto) alert('請先輸入姓名與出生日期,才能查詢歷史紀錄。'); return; }
+  const rec = patientStore[key];
+  if(!rec){ if(!auto) alert('查無此病人的歷史病歷紀錄。'); return; }
+  if(auto && lastPromptedKey===key) return;
+  lastPromptedKey = key;
+  const ok = confirm('找到「'+state.name+'」(出生日期:'+state.dob+')於 '+rec.savedAt+' 儲存的病歷紀錄,是否要帶入作為這次紀錄的起始內容?\n(目前表單已輸入的內容將會被覆蓋)');
+  if(ok){
+    const keepName = state.name, keepDob = state.dob;
+    state = JSON.parse(JSON.stringify(rec.data));
+    state.name = keepName; state.dob = keepDob;
+    state.assessDate = ''; state.therapistTime = '';
+    saveState(); refreshUI();
+    showToast('已帶入上次病歷內容,請確認並更新本次評估結果');
+  }
+}
+function clearAll(){
+  if(!confirm('確定要清空所有已填寫的內容嗎?此動作無法復原。')) return;
+  state = {}; lastPromptedKey = null;
+  saveState(); refreshUI();
+  document.getElementById('exportPanel').style.display='none';
+}
+function autoGrow(el){ el.style.height='auto'; el.style.height=(el.scrollHeight+2)+'px'; }
+function syncChipsForField(id, value){
+  const chipDiv = document.querySelector(`.chips[data-chip-target="${id}"]`);
+  if(chipDiv){ chipDiv.querySelectorAll('.chip').forEach(ch=> ch.classList.toggle('active', value.includes(ch.dataset.chip)) ); }
+}
+function refreshUI(){
+  document.querySelectorAll('[data-field]').forEach(el=>{
+    const id = el.dataset.field;
+    if(el.tagName==='BUTTON') return;
+    if(el.type==='checkbox'){ el.checked = !!state[id]; return; }
+    el.value = state[id]||'';
+    if(el.tagName==='TEXTAREA'){ autoGrow(el); syncChipsForField(id, el.value); }
+  });
+  document.querySelectorAll('.btn-group').forEach(group=>{
+    const id = group.dataset.field, mode = group.dataset.mode;
+    const val = state[id];
+    group.querySelectorAll('button').forEach(btn=>{
+      const v = btn.dataset.value;
+      const active = mode==='multi' ? (Array.isArray(val) && val.includes(v)) : (val===v);
+      btn.classList.toggle('active', active);
+    });
+  });
+}
+function toggleChipPhrase(id, phrase){
+  const cur = (state[id]||'').split('、').map(s=>s.trim()).filter(Boolean);
+  const idx = cur.indexOf(phrase);
+  if(idx>=0) cur.splice(idx,1); else cur.push(phrase);
+  state[id] = cur.join('、');
+  saveState(); refreshUI();
+}
+function formatText(id){
+  let v = state[id]||'';
+  v = v.replace(/[，,]/g,'、').replace(/[\r\n]+/g,'、');
+  v = v.split('、').map(s=>s.trim()).filter(Boolean).join('、');
+  if(v && !/[。.!?]$/.test(v)) v += '。';
+  state[id] = v; saveState(); refreshUI();
+}
+
+/* ---------------- 匯出病歷全文 ---------------- */
+function mark(val, options, multi){
+  return options.map(o => ((multi ? (Array.isArray(val)&&val.includes(o)) : val===o) ? '■' : '□') + o).join(' ');
+}
+function checklistText(prefix, items){
+  return items.map((label,i)=>{
+    const id = `${prefix}_${i}`;
+    const desc = state[id+'_desc'];
+    return (state[id]?'■':'□') + label + (desc? '('+desc+')' : '');
+  }).join(' ');
+}
+function composeExportText(){
+  const s = state; const L = []; const add=(x='')=>L.push(x);
+  add(`復健醫學部 職能治療 嬰幼兒早療病歷紀錄 ${mark(s.formType,['初評','進展','結案'])}`);
+  add('');
+  add(`病人姓名:${s.name||''}　　出生日期:${s.dob||''}　　性別:${s.sex||''}`);
+  add(`評估日期:${s.assessDate||''}　　矯正年齡:${s.correctedAgeMonths||''}個月　　生理年齡:${s.chronoAge||''}`);
+  add(`出生史:${mark(s.preterm,['足月產','早產'])}${s.gaWeeks?'　GA:'+s.gaWeeks+'週':''}${s.birthWeight?'　出生體重:'+s.birthWeight+'公克':''}${s.apgar?'　Apgar:'+s.apgar:''}`);
+  add(`診斷／病史:${s.diagnosis||''}`);
+  add('');
+  add('(二)家長主訴與期待');
+  add(s.parentConcern||'');
+  add('');
+  add('(三)臨床評估與觀察');
+  add(`a. 口腔動作與餵食表現:${s.obsOral||''}`);
+  add(`b. 肌肉張力與姿勢:French angles - Scarf Sign:${s.scarfSign||''}度　Heel to Ear:${s.healToEar||''}度　Popliteal Angle:${s.poplitealAngle||''}度　Leg Abduction:${s.legAbduction||''}度`);
+  add(`　Arm Resistance:${s.armResistance||'_'}　Leg Resistance:${s.legResistance||'_'}　彎曲張力:${s.flexionTone||'_'}　伸直張力:${s.extensionTone||'_'}`);
+  add(`　描述:${s.obsTone||''}`);
+  add(`c. 反射與神經行為表現:Palmar Grasp:${s.palmarGrasp||'_'}　Crossed Extension:${s.crossedExtension||'_'}　Moro:${s.moro||'_'}　自我調節:${s.selfRegulation||'_'}`);
+  add(`　描述:${s.obsReflex||''}`);
+  add(`d. 視聽定向與互動:視覺追視:${s.visualTracking||'_'}　聽覺追蹤:${s.auditoryTracking||'_'}`);
+  add(`　描述:${s.obsVisual||''}`);
+  add('');
+  add('(四)問題分析及主要問題');
+  add(s.problemAnalysisNarrative||'');
+  add(checklistText('prob',PROBLEM_ITEMS));
+  add('');
+  add('(五)治療目標');
+  add(checklistText('goalA',GOAL_ITEMS));
+  add('');
+  add('(六)治療計畫/活動');
+  add(checklistText('planA',PLAN_ITEMS));
+  add('');
+  add('(七)居家衛教建議');
+  add(s.homeEducation||'');
+  add('');
+  add('(八)療育建議');
+  add(`${mark(s.serviceChoice,SERVICE_CHOICE)}${s.serviceFreq?'　治療頻率:每週'+s.serviceFreq+'次':''}${s.followUpMonths?'　回門診追蹤:'+s.followUpMonths+'個月後':''}`);
+  add('');
+  add(`職能治療師:${s.therapist||''}　　時間:${s.therapistTime||''}`);
+  return L.join('\n');
+}
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(showToast._h);
+  showToast._h = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+function downloadPDF(){
+  snapshotPatientRecord();
+  const txt = composeExportText();
+  const area = document.getElementById('printArea');
+  const title = '復健醫學部 職能治療 嬰幼兒早療病歷' + (state.name ? '　'+state.name : '');
+  area.innerHTML = '';
+  const h2 = document.createElement('h2');
+  h2.style.cssText = 'font-family:inherit;margin:0 0 12px;';
+  h2.textContent = title;
+  const pre = document.createElement('pre');
+  pre.textContent = txt;
+  area.appendChild(h2); area.appendChild(pre);
+  showToast('請在列印視窗中選擇「另存為PDF」');
+  setTimeout(()=>window.print(), 300);
+}
+async function doExport(){
+  snapshotPatientRecord();
+  const txt = composeExportText();
+  const box = document.getElementById('exportBox');
+  box.value = txt;
+  document.getElementById('exportPanel').style.display='block';
+  document.getElementById('exportPanel').scrollIntoView({behavior:'smooth', block:'start'});
+  try{
+    await navigator.clipboard.writeText(txt);
+    showToast('已複製到剪貼簿,可直接貼到醫院系統');
+  }catch(e){
+    box.focus(); box.select();
+    showToast('已選取文字,請按 Ctrl+C 手動複製');
+  }
+}
+
+/* ---------------- 初始化 ---------------- */
+document.addEventListener('DOMContentLoaded', function(){
+  loadState();
+  loadCustomChips();
+  loadPatientStore();
+  if(!state.formType) state.formType = '初評';
+  document.getElementById('sec-header').innerHTML = buildHeader();
+  buildTemplateArea();
+  refreshUI();
+  updatePatientMatchNote();
+
+  document.body.addEventListener('click', function(e){
+    const delBtn = e.target.closest('[data-chip-del]');
+    if(delBtn){
+      const field = delBtn.dataset.chipField, phrase = delBtn.dataset.chipDel;
+      if(confirm('刪除常用詞:「'+phrase+'」?')){
+        customChipsStore[field] = (customChipsStore[field]||[]).filter(p=>p!==phrase);
+        saveCustomChips();
+        document.getElementById('sec-header').innerHTML = buildHeader();
+        buildTemplateArea(); refreshUI();
+      }
+      return;
+    }
+    const addBtn = e.target.closest('[data-chip-add]');
+    if(addBtn){
+      const field = addBtn.dataset.chipAdd;
+      const txt = prompt('新增常用詞內容:');
+      if(txt && txt.trim()){
+        const t = txt.trim();
+        if(!customChipsStore[field]) customChipsStore[field] = [];
+        if(!customChipsStore[field].includes(t)) customChipsStore[field].push(t);
+        saveCustomChips();
+        document.getElementById('sec-header').innerHTML = buildHeader();
+        buildTemplateArea(); refreshUI();
+      }
+      return;
+    }
+    const chipBtn = e.target.closest('.chip');
+    if(chipBtn){
+      const chipDiv = chipBtn.closest('.chips');
+      toggleChipPhrase(chipDiv.dataset.chipTarget, chipBtn.dataset.chip);
+      return;
+    }
+    const groupBtn = e.target.closest('.btn-group button');
+    if(groupBtn){
+      const group = groupBtn.parentElement;
+      const id = group.dataset.field, mode = group.dataset.mode, val = groupBtn.dataset.value;
+      if(mode==='multi'){
+        const arr = Array.isArray(state[id]) ? state[id].slice() : [];
+        const idx = arr.indexOf(val);
+        if(idx>=0) arr.splice(idx,1); else arr.push(val);
+        state[id] = arr;
+      } else {
+        state[id] = (state[id]===val) ? '' : val;
+      }
+      saveState(); refreshUI();
+      return;
+    }
+    const fmtBtn = e.target.closest('[data-format]');
+    if(fmtBtn){ formatText(fmtBtn.dataset.format); return; }
+  });
+
+  document.body.addEventListener('input', function(e){
+    const el = e.target;
+    if(!el.dataset || !el.dataset.field) return;
+    const id = el.dataset.field;
+    if(el.type==='checkbox'){ state[id] = el.checked; }
+    else {
+      state[id] = el.value;
+      if(el.tagName==='TEXTAREA'){ autoGrow(el); syncChipsForField(id, el.value); }
+    }
+    saveState();
+    if(id==='name' || id==='dob'){ tryAutoLoadPatient(true); }
+  });
+
+  document.getElementById('btnExport').addEventListener('click', doExport);
+  document.getElementById('btnCopyAgain').addEventListener('click', async function(){
+    try{ await navigator.clipboard.writeText(document.getElementById('exportBox').value); showToast('已複製!'); }
+    catch(e){ const box=document.getElementById('exportBox'); box.focus(); box.select(); showToast('已選取,請按 Ctrl+C'); }
+  });
+  document.getElementById('btnDownloadPdf').addEventListener('click', downloadPDF);
+  document.getElementById('btnClear').addEventListener('click', clearAll);
+  document.getElementById('btnLoadPatient').addEventListener('click', function(){ tryAutoLoadPatient(false); });
+});
+</script>
+</body>
+</html>
