@@ -3,34 +3,37 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-<title>兒童早療職能治療病歷</title>
+<title>早療隨手記・幼兒版</title>
 <style>
   :root{
-    --bg:#f2f5f7; --card:#ffffff; --text:#182430; --muted:#66727e; --border:#dbe2e8;
-    --accent:#6d28d9; --accent2:#7c3aed; --accent-contrast:#ffffff; --chip-bg:#eef2f4; --chip-active:#6d28d9;
-    --danger:#c0392b; --input-bg:#ffffff; --ai:#0f766e;
+    --bg:#f5f2f9; --card:#ffffff; --text:#2a2438; --muted:#7a7188; --border:#e6e0f0;
+    --accent:#7c5cbf; --accent2:#8b6cd1; --accent-contrast:#ffffff; --chip-bg:#f1ecfa; --chip-active:#7c5cbf;
+    --danger:#c0392b; --input-bg:#fdfcff; --ai:#0f766e; --tab:#c9b8ec;
   }
   @media (prefers-color-scheme: dark){
-    :root{ --bg:#11151a; --card:#1a2027; --text:#e7edf2; --muted:#98a5b1; --border:#2b333c; --chip-bg:#212a33; --input-bg:#161c22; }
+    :root{ --bg:#181521; --card:#211d2c; --text:#ece8f5; --muted:#a89cc2; --border:#332c44; --chip-bg:#2a2438; --input-bg:#1c1826; }
   }
   *{box-sizing:border-box;}
   body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.5;padding-bottom:60px;}
   .wrap{max-width:900px;margin:0 auto;padding:0 12px;}
-  header.topbar{position:sticky;top:0;z-index:20;background:var(--accent);color:var(--accent-contrast);padding:10px 0;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+  .pagenav{font-size:11.5px;text-align:center;padding:6px 0;color:var(--muted);}
+  .pagenav a{color:var(--muted);text-decoration:none;padding:2px 4px;}
+  .pagenav a:hover{color:var(--accent2);text-decoration:underline;}
+  header.topbar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--border);padding:10px 0;}
   header.topbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;}
-  header.topbar h1{font-size:16px;margin:0;font-weight:700;white-space:nowrap;}
+  header.topbar h1{font-size:16px;margin:0;font-weight:700;white-space:nowrap;color:var(--text);}
   .topbtns{display:flex;gap:6px;flex-wrap:wrap;}
-  .topbtns button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 10px;font-size:12.5px;cursor:pointer;white-space:nowrap;}
-  .topbtns button:active{background:rgba(255,255,255,.3);}
-  .save-indicator{font-size:11px;opacity:.85;width:100%;text-align:right;}
-  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;margin:12px 0;overflow:hidden;}
-  .card > summary, .card-header{padding:12px 14px;font-weight:700;font-size:14.5px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;}
+  .topbtns button{background:var(--chip-bg);color:var(--accent);border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:12.5px;cursor:pointer;white-space:nowrap;}
+  .topbtns button:active{background:var(--accent);color:#fff;}
+  .save-indicator{font-size:11px;opacity:.75;width:100%;text-align:right;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;margin:14px 0;overflow:hidden;position:relative;}
+  .card::before{content:'';position:absolute;top:0;left:18px;width:34px;height:6px;background:var(--tab);border-radius:0 0 6px 6px;opacity:.7;}
+  .card > summary, .card-header{padding:14px 16px 12px;font-weight:700;font-size:14.5px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;}
   .card > summary::-webkit-details-marker{display:none;}
   .card > summary::after{content:'▾';color:var(--muted);transition:transform .15s;}
   details:not([open]) > summary::after{transform:rotate(-90deg);}
-  .card-body{padding:6px 14px 16px;}
-  .patient-card{padding:14px;}
-  .patient-card h1{font-size:15px;margin:0 0 10px;}
+  .card-body{padding:6px 16px 18px;}
+  .patient-card{padding:14px 16px;}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;}
   .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px 12px;}
   @media (max-width:560px){ .grid, .grid3{grid-template-columns:1fr 1fr;} }
@@ -41,7 +44,7 @@
   .f-label-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
   .f-input-wrap{display:flex;align-items:center;gap:6px;}
   input[type=text],input[type=number],input[type=password],textarea,select{
-    background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:8px;
+    background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:10px;
     padding:8px 10px;font-size:14px;width:100%;font-family:inherit;
   }
   textarea{resize:vertical;min-height:38px;}
@@ -70,14 +73,14 @@
   .checklist-row .chk-item{flex:0 0 auto;min-width:200px;}
   .checklist-desc{flex:1;min-width:160px;}
   .note{font-size:11.5px;color:var(--muted);margin:4px 0 2px;}
-  .goalcard{border:1px solid var(--border);border-radius:10px;padding:10px;margin:10px 0;background:rgba(124,58,237,.04);}
+  .goalcard{border:1px solid var(--border);border-radius:12px;padding:10px;margin:10px 0;background:var(--chip-bg);}
   .goalcard h3{font-size:13.5px;margin:0 0 8px;color:var(--accent2);}
   .row4{display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr;gap:6px;font-size:12.5px;margin:4px 0;align-items:center;}
   .row4 .rh{font-size:11px;color:var(--muted);}
   @media (max-width:640px){ .row4{grid-template-columns:1fr 1fr;} }
   #exportPanel{display:none;}
   #exportBox{width:100%;min-height:340px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;white-space:pre;}
-  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1a2027;color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;z-index:100;opacity:0;transition:opacity .2s;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:90vw;}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a2438;color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;z-index:100;opacity:0;transition:opacity .2s;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:90vw;}
   .toast.show{opacity:1;}
   .privacy-note{font-size:11px;color:var(--muted);text-align:center;padding:10px 0 0;}
   .print-only{display:none;}
@@ -95,25 +98,22 @@
   .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;}
   .pwrow{display:flex;gap:6px;}
   .pwrow input{flex:1;}
-  .pagenav{font-size:11.5px;text-align:center;padding:6px 0;color:var(--muted);}
-  .pagenav a{color:var(--muted);text-decoration:none;padding:2px 4px;}
-  .pagenav a:hover{color:var(--accent2);text-decoration:underline;}
 </style>
 </head>
 <body>
 
 <div class="pagenav">
-  <a href="兒童早療職能治療病歷.html">🧒 兒童早療(1-6歲)</a> ·
-  <a href="嬰幼兒早療職能治療病歷.html">👶 嬰幼兒早療(1歲以下)</a> ·
-  <a href="新生兒職能治療病歷.html">🧸 新生兒(NICU)</a>
+  <a href="兒童早療職能治療病歷.html">🧒 幼兒版(1-6歲)</a> ·
+  <a href="嬰幼兒早療職能治療病歷.html">👶 嬰幼兒版(1歲以下)</a> ·
+  <a href="新生兒職能治療病歷.html">🧸 新生兒版</a>
 </div>
 
 <header class="topbar">
   <div class="wrap">
-    <h1>🧒 兒童早療職能治療病歷</h1>
+    <h1>🌱 早療隨手記・幼兒版</h1>
     <div class="topbtns">
-      <button id="btnAiSettings">⚙️ AI設定</button>
-      <button id="btnExport">📋 複製病歷全文</button>
+      <button id="btnAiSettings">✨ 潤飾設定</button>
+      <button id="btnExport">📋 整理成一段話</button>
       <button id="btnClear">🗑 清空重填</button>
     </div>
     <div class="save-indicator" id="saveIndicator">尚未儲存</div>
@@ -123,15 +123,17 @@
 <div class="wrap">
 
   <div class="card patient-card">
-    <div class="f-label-row" style="margin-bottom:8px;">
-      <h1 style="margin:0;">病人資料</h1>
-      <button class="mini-btn" id="btnLoadPatient">🔎 載入此病人上次病歷</button>
-    </div>
     <div class="grid3">
-      <div class="f-item"><span class="f-label">病人姓名</span><input data-field="name" type="text" placeholder="去識別化代號/姓名" /></div>
-      <div class="f-item"><span class="f-label">出生日期</span><input data-field="dob" type="text" placeholder="109-05-04" /></div>
-      <div class="f-item"><span class="f-label">性別</span><div class="btn-group" data-field="sex" data-mode="single"><button data-value="男">男</button><button data-value="女">女</button></div></div>
-      <div class="f-item full"><span class="f-label">病歷類型</span><div class="btn-group" data-field="formType" data-mode="single"><button data-value="初評">初評(F-4200-012D)</button><button data-value="進展">進展(F-4200-078D)</button><button data-value="結案">結案(F-4200-078D)</button></div></div>
+      <div class="f-item"><span class="f-label">代號</span><input data-field="caseCode" type="text" placeholder="幫這次記錄取個代號,例如:小天" /></div>
+      <div class="f-item"><span class="f-label">年齡層</span><div class="btn-group" data-field="ageGroup" data-mode="single"><button data-value="1-2歲">1-2歲</button><button data-value="3-4歲">3-4歲</button><button data-value="5-6歲">5-6歲</button></div></div>
+      <div class="f-item"><span class="f-label">性別(選填)</span><div class="btn-group" data-field="sex" data-mode="single"><button data-value="男">男</button><button data-value="女">女</button></div></div>
+      <div class="f-item full">
+        <span class="f-label">這則記錄是</span>
+        <div class="f-label-row" style="justify-content:flex-start;gap:10px;">
+          <div class="btn-group" data-field="formType" data-mode="single"><button data-value="初評">第一次記錄</button><button data-value="進展">追蹤記錄</button><button data-value="結案">階段小結</button></div>
+          <button class="mini-btn" id="btnLoadPatient">🔎 載入這個代號上次的記錄</button>
+        </div>
+      </div>
     </div>
     <div class="note" id="patientMatchNote"></div>
   </div>
@@ -142,17 +144,10 @@
 
   <div id="templateArea"></div>
 
-  <div class="card patient-card">
-    <div class="grid">
-      <div class="f-item"><span class="f-label">職能治療師</span><input data-field="therapist" type="text" /></div>
-      <div class="f-item"><span class="f-label">時間</span><input data-field="therapistTime" type="text" placeholder="114年05月17日 09時00分" /></div>
-    </div>
-  </div>
-
   <div class="card" id="exportPanel">
     <div class="card-body">
       <div class="f-label-row" style="margin:10px 0 6px;flex-wrap:wrap;gap:6px;">
-        <span class="f-label">病歷全文預覽(可直接全選複製,貼到醫院系統)</span>
+        <span class="f-label">整理好的一段話(可直接全選複製,自己貼到正式系統)</span>
         <span style="display:flex;gap:6px;">
           <button class="mini-btn" id="btnCopyAgain">再次複製</button>
           <button class="mini-btn" id="btnDownloadPdf">📄 下載PDF</button>
@@ -162,7 +157,7 @@
     </div>
   </div>
 
-  <p class="privacy-note">※ 所有病歷內容僅儲存在本機瀏覽器(localStorage),不會上傳到任何伺服器。「AI潤飾」功能會把你輸入的筆記文字,直接從瀏覽器傳送到 Anthropic 官方 API(使用你自己填入的金鑰),不會經過其他伺服器。請於完成後盡快複製貼上至醫院正式系統,並妥善保管你的 API 金鑰。</p>
+  <p class="privacy-note">※ 所有內容僅儲存在這台電腦的瀏覽器裡(localStorage),不會上傳到任何伺服器。「✨潤飾」功能會把你輸入的筆記文字,直接從瀏覽器傳送到 Anthropic 官方 API(使用你自己填入的金鑰),不會經過其他伺服器。整理好的內容記得盡快自行貼到正式系統,並妥善保管你的 API 金鑰。</p>
 </div>
 
 <div id="printArea" class="print-only"></div>
@@ -170,8 +165,8 @@
 
 <div class="modal-overlay" id="aiModal">
   <div class="modal">
-    <h2>⚙️ AI 潤飾設定</h2>
-    <p class="note">「✨AI潤飾」會把你打的筆記,改寫成正式病歷語句。這個功能需要你自己的 Anthropic (Claude) API 金鑰,金鑰只會存在這台電腦的瀏覽器裡,並直接呼叫 api.anthropic.com,不會經過任何第三方伺服器。</p>
+    <h2>✨ 潤飾設定</h2>
+    <p class="note">「✨潤飾」會把你打的筆記,改寫成更完整通順的一段話。這個功能需要你自己的 Anthropic (Claude) API 金鑰,金鑰只會存在這台電腦的瀏覽器裡,並直接呼叫 api.anthropic.com,不會經過任何第三方伺服器。</p>
     <div class="f-item">
       <span class="f-label">Claude API 金鑰(sk-ant-...)</span>
       <div class="pwrow">
@@ -197,19 +192,14 @@
 
 <script>
 /* ---------------- 檢核表項目 ---------------- */
-const PROBLEM_ITEMS = ['生活自理能力發展不佳','動作能力發展不佳','肌力/耐力不足','肌張力異常','姿勢維持/動作穩定度不足','手功能發展不佳','視知覺動作整合能力表現不佳','感覺統合能力不佳','動作協調不佳','認知發展不佳','視知覺發展不佳','注意力表現不佳','人際互動/團體適應及參與能力不足','情緒行為問題','職能功能不足','其他'];
-const GOAL_ITEMS = ['提升生活自理能力','提升動作表現/姿勢穩定能力','提升肌力/耐力','提升視覺動作整合能力','改善感覺統合能力','改善動作協調表現','提升認知能力','提升視知覺發展表現','提升注意力表現','提升人際互動/團體適應與參與','改善情緒/行為問題','提升職能功能','其他'];
-const PLAN_ITEMS = ['日常生活功能訓練','動作功能訓練','肌力/耐力訓練','視覺動作整合訓練','感覺統合治療','動作協調訓練','認知訓練','視知覺訓練','注意力訓練/行為治療','遊戲能力訓練','團體適應訓練','口腔功能訓練','職能功能訓練','其他'];
 const ADL_CHOICE = ['完全獨立','部分獨立','完全依賴'];
 const SCORE_CHOICE = ['0','1','2'];
-const ADJUST_CHOICE = ['不需調整,持續原職能目標','依現況表現調整職能目標為'];
-const DISPOSITION_CHOICE = ['目標已達成,職能治療結案','繼續於本院接受職能治療','暫停治療'];
-const SERVICE_CHOICE = ['直接職能治療','目前不需職能治療','諮詢職能治療','轉介治療'];
+const DISPOSITION_CHOICE = ['這個階段目標達成了','之後會繼續追蹤','先暫停一段時間'];
 
-/* ---------------- 臨床評估與觀察 - 常用詞(中文) ---------------- */
+/* ---------------- 觀察到的表現 - 常用詞(中文) ---------------- */
 const CHIPS_OBS_BEHAVIOR = ['情緒穩定,配合度佳','情境轉換需要較長時間調適','需要提醒才能維持專注','活動量偏高,不易安坐','對於指令的理解與遵從度可','容易因等待而顯得不耐'];
 const CHIPS_OBS_COGNITION = ['對於顏色/形狀等基本概念認識良好','專注力持續度較短','能理解簡單口語指令','視覺搜尋及注意力較弱','問題解決能力尚在發展中','記憶與學習遷移能力較弱'];
-const CHIPS_DIAGNOSIS = ['非特定的心理發展障礙','非特定的言語及語言發展障礙','其他協同作用缺乏','Developmental disorder of speech and language, unspecified','發展遲緩','腦性麻痺'];
+const CHIPS_NOTES = ['語言發展較慢','動作發展較慢,需要多練習','感覺調節較弱,容易分心或躁動','醫療上已有診斷,詳見正式病歷(這裡不重複記錄)','目前還在觀察中'];
 
 /* ---------------- 手功能評估工具(PDMS-2 / Movement ABC) - 常用詞 ---------------- */
 const CHIPS_PDMS_GRASP = ['X手為主要的慣用手','操作物品時仍傾向左右手輪流做,沒有明顯的慣用側','拿取小物品時可以用前三指指腹來抓握','抓握物品時虎口不明顯,穩定度不足,物品容易從手中掉落','要求抓小珠子時,會用拇指和食指指腹抓起,手腕和手臂都會離開桌面','可用單手把兩個積木拿起,並維持住3秒鐘','抓握彩色筆塗鴉時用整個手掌、拇指朝上(或朝下)的方式抓握筆桿','握筆用靜態三點抓握的方式(或動態三點抓握,屬成熟姿勢)','可以獨立打開扣子,還不會自己扣釦子','手指有對掌動作,但四、五指沒有緊握穩定','手部(手指)肌力不足,穩定度不足'];
@@ -218,20 +208,20 @@ const CHIPS_MABC_DEXTERITY = ['操作物品時可用合宜的3指指腹對掌抓
 const CHIPS_MABC_BIMANUAL = ['已發展出明確的雙側分工,但很難雙手同時動作操作物品','操作時姿勢不良,身體會歪斜(例如舉高到額頭高度組裝)','雙側分工不穩定,常變換操作手','可以雙手同時動作,但速度較緩慢、流暢度不足','雙手同時操作時動作不協調,容易掉落物品','具備明確雙側分工,完成速度快,但會有過度用力的情形','雙手操作的任務特別不流暢,無法同時動作'];
 const CHIPS_MABC_TOOLUSE = ['主要以靜態四點抓握方式運筆(或動態三點抓握,屬成熟握筆姿勢)','大多利用手腕或肩膀(或整個手臂)的動作來移動筆桿,手腕動作少','運筆動作很不熟練,很難把線畫在固定範圍內','轉彎的弧線較不平順,會超出框外,筆觸較輕/較重','握筆姿勢尚不成熟,虎口穩定度不足,容易抓不穩筆桿而歪掉','繪畫時手腕懸空','鉛筆遠離虎口,較不會用手掌內操作筆的方向','對書寫活動顯得沒有動機,大量鼓勵後才會嘗試','可以自發書寫數字,但有明顯寫反字的情形'];
 
-/* ---------------- 感覺統合 5 子類(對應114年新版勾選類別) - 常用詞 ---------------- */
+/* ---------------- 感覺統合 5 子類 - 常用詞 ---------------- */
 const CHIPS_SI_MODULATION = ['感覺調節能力較弱,容易分心、活動量偏高','對聲音過度反應,分心於無關刺激、難專注','有尋求本體覺輸入的行為,例如躲桌下、手腳關節拗到最大角度','觸覺防禦/逃避感覺經驗','高活動量,顯得躁動坐不住,需不斷提示配合等待','警醒度不穩定:有時分心恍神、有時過於亢奮','較衝動,會急著出手拿眼前物品或脫離活動規則'];
 const CHIPS_SI_POSTURE = ['整體肌肉張力偏低,常呈駝背或不對稱坐姿','操作玩具時穩定度不足,需身體或手撐在桌上維持穩定','難以做出全身屈曲或維持小飛機的姿勢','未完成俯臥伸直,僅維持___秒(近端穩定度不佳)','未完成仰臥彎曲,僅維持___秒(體感覺運用能力障礙)','近端穩定度不佳、平衡調節能力不佳','執行活動時姿勢調整能力不足,身體明顯歪斜'];
 const CHIPS_SI_BILATERAL = ['難以連續用拇指觸碰其他四指、連續翻轉手掌','掌內操弄能力不佳,需視覺提示方能完成手指觸摸','快速交替性動作表現不佳','預測性動作順序和兩側動作技巧不佳','慣用手混亂/跨越中線能力不佳/左右側混亂','動作計畫能力不足,動作不協調','感覺區辨能力不足,無法獨立控制手指彎曲伸直'];
 const CHIPS_SI_OBSERVATION = ['配合度尚可,測驗過程中容易分心,需提醒才能回到活動中','較衝動,活動與活動轉換之間顯得躁動,會直接出手拿示範物品','有許多尋求感覺刺激的行為,經口語引導可回到活動中','堅持特定的細節或規則,因此花費更多時間','眼神接觸短暫,需多次提醒才能維持專注'];
-const CHIPS_SI_DIRECTION = ['感覺統合障礙,肌肉張力偏低,本體感覺運用能力偏弱,動作協調性較差','感覺統合障礙:活動量偏高、體感覺運用障礙,動作品質較弱','感覺統合障礙,注意力調節能力較弱,有時分心恍神、有時過於亢奮','訓練方向:警醒度最佳化','訓練方向:感覺系統正常化(normalization)','訓練方向:建立對身體部位及功能的瞭解(body schema)','訓練方向:改善視覺動作協調功能','訓練方向:改善平衡及兩側協調功能','訓練方向:改善動作計畫功能'];
+const CHIPS_SI_DIRECTION = ['感覺統合較弱,肌肉張力偏低,本體感覺運用能力偏弱,動作協調性較差','活動量偏高、體感覺運用較弱,動作品質較弱','注意力調節能力較弱,有時分心恍神、有時過於亢奮','訓練方向:警醒度最佳化','訓練方向:感覺系統正常化(normalization)','訓練方向:建立對身體部位及功能的瞭解(body schema)','訓練方向:改善視覺動作協調功能','訓練方向:改善平衡及兩側協調功能','訓練方向:改善動作計畫功能'];
 
-/* ---------------- 自我照顧能力(ADL) - 常用詞 ---------------- */
+/* ---------------- 生活自理小觀察 - 常用詞 ---------------- */
 const CHIPS_ADL_FEEDING = ['會表示要吃東西','大人餵食時,練習用手扶食器或用嘴抿食物','自己用湯匙吃東西或拿杯子喝水','練習用筷子吃東西','練習吃喝東西很少或不會掉落殘渣'];
 const CHIPS_ADL_DRESSING = ['大人幫忙穿脫衣服、鞋子時,練習配合伸出手腳','練習自己穿脫無釦子的衣褲或無鞋帶的鞋子','練習自行穿脫衣物或鞋子','練習拉拉鍊、綁鞋帶、解釦子'];
 const CHIPS_ADL_HYGIENE = ['練習表示要大便或尿尿','練習在別人幫忙下坐馬桶上廁所','練習自己去大便','練習自己去小便','練習擤鼻涕','練習洗臉','練習刷牙','練習漱口','練習洗澡'];
 
-/* ---------------- 家長主訴與生活適應 - 固定骨架欄位 ---------------- */
-const CHIPS_PARENT_HOME = ['與父、母同住,平日日常生活作息以家中／學校為主,假日以家中為主','日常喜歡玩具有聲光玩具、積木、拼圖、手機或平板','會去戶外溜滑梯、跑跳,或室內運動遊樂場,每週去X次,每次可進行X小時'];
+/* ---------------- 平常生活 - 固定骨架欄位 ---------------- */
+const CHIPS_PARENT_HOME = ['平日日常生活作息以家中／學校為主,假日以家中為主','日常喜歡玩具有聲光玩具、積木、拼圖、手機或平板','會去戶外溜滑梯、跑跳,或室內運動遊樂場,每週去X次,每次可進行X小時'];
 const CHIPS_PARENT_COGNITION = ['可以認顏色、形狀、數字、命名生活用品','可以認識數字、簡單分類','尚在建立顏色與形狀概念'];
 const PARENT_SCHOOL_STATUS = ['已就學,就讀幼兒園普通班','已就學,早療班/資源班','未就學','其他'];
 const PARENT_LEARNING_ATTITUDE = ['主動學習','被動學習,需引導'];
@@ -244,12 +234,12 @@ const PARENT_INTERACTION = ['能與家人或同儕相處融洽','僅與家人互
 const PARENT_EYE_CONTACT = ['可以注視著人說話','短暫眼神接觸','逃避眼神交會'];
 const PARENT_PLAY_STYLE = ['操作性遊戲','想像性/角色扮演遊戲','規則性遊戲','感官探索遊戲','平行遊戲','其他'];
 
-/* ---------------- AI 風格參考(取材自真實病歷用字慣例,僅供語氣校準) ---------------- */
-const STYLE_GUIDE = `以下為真實兒童早療職能治療病歷慣用語氣範例,請模仿其專業、精煉、客觀描述的風格(不要照抄內容,只學習語氣與用詞):
-範例1(臨床評估與觀察):「一般行為觀察:孩子情緒尚穩定,在情境轉換上需要多一點時間調適,例如從等待區進教室會希望父母陪同。動作表現:雙手在中線操作的時間短,手指抓握動作良好,有容器概念...操作物品時常一手放在旁邊只用單手操作,有時提醒才會雙手同時操作。」
-範例2(問題分析及主要問題):「動作發展符合年齡,雙手協調表現尚可,因遊戲能力上較缺乏多樣性,操作力較不足,因此顯得無法維持注意力及依賴其時間短。」
-範例3(居家衛教建議):「結構化學習環境,家中準備固定的位置,書桌整齊不擺放多餘物品,平時的遊戲除了車子以外,另外增加需要組裝(例如樂高、變型機器人等)或操作工具(例如夾子、勺子等)的項目,生活中增加力型的活動,例如公園吊單槓、跟爸媽玩互推等。」
-範例4(治療進展/療育表現):「個案的配合度有提升,可以自己完成兩個層架的遊戲,關卡教具的擺放距離大約5-8公尺,能在沒有提示之下重複做大約10次撿。過程中偶爾會與治療師眼神對視,但可引導到教具主題內的內容,與人互動仍容易話語,以自己的話語為主,較能安全,不容易被拒。」`;
+/* ---------------- ✨潤飾 風格參考(僅供語氣校準,不含個資) ---------------- */
+const STYLE_GUIDE = `以下為早療觀察記錄慣用語氣範例,請模仿其專業、精煉、客觀描述的風格(不要照抄內容,只學習語氣與用詞):
+範例1(觀察到的表現):「一般行為觀察:孩子情緒尚穩定,在情境轉換上需要多一點時間調適,例如從等待區進教室會希望父母陪同。動作表現:雙手在中線操作的時間短,手指抓握動作良好,有容器概念...操作物品時常一手放在旁邊只用單手操作,有時提醒才會雙手同時操作。」
+範例2(想到的方向):「動作發展符合年齡,雙手協調表現尚可,因遊戲能力上較缺乏多樣性,操作力較不足,因此顯得無法維持注意力及依賴其時間短。」
+範例3(回家可以做的事):「結構化學習環境,家中準備固定的位置,書桌整齊不擺放多餘物品,平時的遊戲除了車子以外,另外增加需要組裝(例如樂高、變型機器人等)或操作工具(例如夾子、勺子等)的項目,生活中增加力型的活動,例如公園吊單槓、跟爸媽玩互推等。」
+範例4(追蹤記錄的表現):「個案的配合度有提升,可以自己完成兩個層架的遊戲,關卡教具的擺放距離大約5-8公尺,能在沒有提示之下重複做大約10次撿。過程中偶爾會與治療師眼神對視,但可引導到教具主題內的內容,與人互動仍容易話語,以自己的話語為主,較能安全,不容易被拒。」`;
 
 /* ---------------- HTML 產生小工具 ---------------- */
 function esc(s){ return (s==null?'':s).toString().replace(/"/g,'&quot;'); }
@@ -260,14 +250,14 @@ function h_field(id,label,opts={}){
 }
 function h_textarea(id,label,opts={}){
   const chips = opts.chips||[];
-  const ai = opts.ai; // 段落標籤字串,提供則顯示AI潤飾按鈕
+  const ai = opts.ai;
   const large = opts.large ? ' large' : '';
   const builtin = chips.map(c=>({text:c,custom:false}));
   const custom = (customChipsStore[id]||[]).map(c=>({text:c,custom:true}));
   const all = builtin.concat(custom);
   const chipHtml = `<div class="chips" data-chip-target="${id}">${all.map(c=>`<span class="chip-pill${c.custom?' is-custom':''}"><button type="button" class="chip" data-chip="${esc(c.text)}">${c.text}</button>${c.custom?`<button type="button" class="chip-del" data-chip-del="${esc(c.text)}" data-chip-field="${id}" title="刪除此常用詞">×</button>`:''}</span>`).join('')}<button type="button" class="chip chip-add" data-chip-add="${id}">＋新增常用詞</button></div>`;
-  const btns = `<div class="btnrow"><button type="button" class="mini-btn" data-format="${id}">整理格式</button>${ai?`<button type="button" class="ai-btn" data-ai="${id}" data-ai-label="${esc(ai)}">✨AI潤飾</button>`:''}</div>`;
-  return `<div class="f-item full"><div class="f-label-row"><span class="f-label">${label}</span>${btns}</div><textarea data-field="${id}" rows="2" class="${large?'large':''}" placeholder="可先隨手打重點筆記,再用 AI潤飾 整理成正式病歷語句"></textarea>${chipHtml}</div>`;
+  const btns = `<div class="btnrow"><button type="button" class="mini-btn" data-format="${id}">整理格式</button>${ai?`<button type="button" class="ai-btn" data-ai="${id}" data-ai-label="${esc(ai)}">✨潤飾</button>`:''}</div>`;
+  return `<div class="f-item full"><div class="f-label-row"><span class="f-label">${label}</span>${btns}</div><textarea data-field="${id}" rows="2" class="${large?'large':''}" placeholder="可先隨手打重點,再用 ✨潤飾 整理成通順的一段話"></textarea>${chipHtml}</div>`;
 }
 function h_choice(id,label,options,full){
   return `<div class="f-item${full?' full':''}"><span class="f-label">${label}</span><div class="btn-group" data-field="${id}" data-mode="single">${options.map(o=>`<button type="button" data-value="${esc(o)}">${o}</button>`).join('')}</div></div>`;
@@ -275,18 +265,9 @@ function h_choice(id,label,options,full){
 function h_choiceMulti(id,label,options,full){
   return `<div class="f-item${full?' full':''}"><span class="f-label">${label}</span><div class="btn-group" data-field="${id}" data-mode="multi">${options.map(o=>`<button type="button" data-value="${esc(o)}">${o}</button>`).join('')}</div></div>`;
 }
-function h_check(id,label){
-  return `<label class="chk-item"><input type="checkbox" data-field="${id}" /> <span>${label}</span></label>`;
-}
-function h_checklist(prefix,items){
-  return `<div class="checklist">${items.map((label,i)=>{
-    const id = `${prefix}_${i}`;
-    return `<div class="checklist-row"><label class="chk-item"><input type="checkbox" data-field="${id}" /><span>${label}</span></label><input data-field="${id}_desc" type="text" class="checklist-desc" placeholder="描述(選填)" /></div>`;
-  }).join('')}</div>`;
-}
 function h_goalTrackRow(prefix,n){
   return `<div class="row4">
-    <input data-field="${prefix}_r${n}_date" type="text" placeholder="日期 YYYY-MM-DD" />
+    <input data-field="${prefix}_r${n}_date" type="text" placeholder="日期" />
     <div class="btn-group" data-field="${prefix}_r${n}_score" data-mode="single">${SCORE_CHOICE.map(o=>`<button type="button" data-value="${o}">${o}分</button>`).join('')}</div>
     <div class="btn-group" data-field="${prefix}_r${n}_adjust" data-mode="single"><button type="button" data-value="不需調整">不需調整</button><button type="button" data-value="調整為">調整為</button></div>
     <input data-field="${prefix}_r${n}_adjustDesc" type="text" placeholder="(若調整)新目標描述" />
@@ -294,40 +275,38 @@ function h_goalTrackRow(prefix,n){
 }
 function h_goalCard(prefix,n){
   return `<div class="goalcard">
-    <h3>目標${n}</h3>
-    ${h_textarea(prefix+'_title','預定之職能目標')}
-    <div class="note">職能目標達成情形(0:與先前能力相同 1:部分達成目標 2:完整達成目標)</div>
+    <h3>小目標${n}</h3>
+    ${h_textarea(prefix+'_title','這次想加強的目標')}
+    <div class="note">達成情形(0:跟之前差不多 1:有進步一些 2:達成了)</div>
     <div class="row4"><span class="rh">日期</span><span class="rh">分數</span><span class="rh">調整</span><span class="rh">調整描述</span></div>
     ${[1,2,3,4].map(i=>h_goalTrackRow(prefix,i)).join('')}
-    ${h_textarea(prefix+'_perf','療育表現',{ai:'療育表現(本次治療觀察到與此目標相關的表現)',large:true})}
-    ${h_textarea(prefix+'_analysis','問題分析及介入策略',{ai:'問題分析及介入策略'})}
-    ${h_textarea(prefix+'_edu','衛教建議',{ai:'衛教建議'})}
+    ${h_textarea(prefix+'_perf','這次觀察到的表現',{ai:'這次觀察到的表現',large:true})}
+    ${h_textarea(prefix+'_analysis','想法/怎麼帶',{ai:'想法/怎麼帶'})}
+    ${h_textarea(prefix+'_edu','回家可以做的事',{ai:'回家可以做的事'})}
   </div>`;
 }
 
-/* ---------------- 共用表頭(診斷/評估日期/年齡) ---------------- */
+/* ---------------- 共用表頭 ---------------- */
 function buildHeader(){
   return `<div class="grid">
-    ${h_field('assessDate','評估日期',{placeholder:'114年05月17日'})}
-    ${h_field('ageYears','年齡-歲',{type:'number'})}
-    ${h_field('ageMonths','年齡-個月',{type:'number'})}
+    ${h_field('assessDate','記錄日期',{placeholder:'114年05月17日'})}
   </div>
-  ${h_textarea('diagnosis','診斷',{chips:CHIPS_DIAGNOSIS})}`;
+  ${h_textarea('diagnosis','特別狀況備註(選填,不需要精確診斷字眼)',{chips:CHIPS_NOTES})}`;
 }
 
-/* ---------------- b. 手功能評估工具區塊(依 PDMS-2 / Movement ABC 動態切換) ---------------- */
+/* ---------------- 手功能評估工具區塊(依 PDMS-2 / Movement ABC 動態切換) ---------------- */
 function buildMotorToolBlock(){
   const tool = state.motorTool || '';
-  let fields = `<div class="note">請先選擇本次使用的手功能評估工具,再進行常用詞插入。</div>`;
+  let fields = `<div class="note">先選一下這次用哪個工具看手部表現,再點常用詞。</div>`;
   if(tool === 'PDMS-2'){
-    fields = h_textarea('pdmsGrasp','抓握能力',{ai:'臨床評估與觀察-抓握能力(PDMS-2)',large:true,chips:CHIPS_PDMS_GRASP})
-           + h_textarea('pdmsVMI','視動整合能力',{ai:'臨床評估與觀察-視動整合能力(PDMS-2)',large:true,chips:CHIPS_PDMS_VMI});
+    fields = h_textarea('pdmsGrasp','抓握能力',{ai:'手部表現-抓握能力(PDMS-2)',large:true,chips:CHIPS_PDMS_GRASP})
+           + h_textarea('pdmsVMI','視動整合能力',{ai:'手部表現-視動整合能力(PDMS-2)',large:true,chips:CHIPS_PDMS_VMI});
   } else if(tool === 'Movement ABC'){
-    fields = h_textarea('mabcDexterity','手部靈活度',{ai:'臨床評估與觀察-手部靈活度(MABC)',large:true,chips:CHIPS_MABC_DEXTERITY})
-           + h_textarea('mabcBimanual','雙手協調表現',{ai:'臨床評估與觀察-雙手協調表現(MABC)',large:true,chips:CHIPS_MABC_BIMANUAL})
-           + h_textarea('mabcToolUse','工具操作表現',{ai:'臨床評估與觀察-工具操作表現(MABC)',large:true,chips:CHIPS_MABC_TOOLUSE});
+    fields = h_textarea('mabcDexterity','手部靈活度',{ai:'手部表現-手部靈活度(MABC)',large:true,chips:CHIPS_MABC_DEXTERITY})
+           + h_textarea('mabcBimanual','雙手協調表現',{ai:'手部表現-雙手協調表現(MABC)',large:true,chips:CHIPS_MABC_BIMANUAL})
+           + h_textarea('mabcToolUse','工具操作表現',{ai:'手部表現-工具操作表現(MABC)',large:true,chips:CHIPS_MABC_TOOLUSE});
   }
-  return `<div class="f-item full"><span class="f-label">b. 手功能評估工具</span>
+  return `<div class="f-item full"><span class="f-label">手部表現(選一個工具)</span>
     <div class="btn-group" data-field="motorTool" data-mode="single">
       <button type="button" data-value="PDMS-2">PDMS-2</button>
       <button type="button" data-value="Movement ABC">Movement ABC</button>
@@ -336,7 +315,7 @@ function buildMotorToolBlock(){
   <div id="motorToolFields">${fields}</div>`;
 }
 
-/* ---------------- d. 感覺統合評估區塊(已進行才展開5子類) ---------------- */
+/* ---------------- 感覺統合區塊(有觀察到才展開5子類) ---------------- */
 function buildSIBlock(){
   const on = state.siAssessed === '已進行(SICO)';
   let fields = '';
@@ -344,30 +323,22 @@ function buildSIBlock(){
     fields = h_textarea('obsSensoryModulation','感覺調節',{ai:'感覺統合-感覺調節',large:true,chips:CHIPS_SI_MODULATION})
       + h_textarea('obsSensoryPosture','姿勢／前庭',{ai:'感覺統合-姿勢前庭',large:true,chips:CHIPS_SI_POSTURE})
       + h_textarea('obsSensoryBilateral','本體覺／兩側整合與動作計畫',{ai:'感覺統合-本體覺兩側整合',large:true,chips:CHIPS_SI_BILATERAL})
-      + h_textarea('obsSensoryObservation','評估情境中的臨床觀察',{ai:'感覺統合-臨床觀察',large:true,chips:CHIPS_SI_OBSERVATION})
-      + h_textarea('obsSensoryDirection','訓練方向與問題分析',{ai:'感覺統合-訓練方向與問題分析',large:true,chips:CHIPS_SI_DIRECTION});
+      + h_textarea('obsSensoryObservation','當下觀察到的狀況',{ai:'感覺統合-臨床觀察',large:true,chips:CHIPS_SI_OBSERVATION})
+      + h_textarea('obsSensoryDirection','想加強的方向',{ai:'感覺統合-訓練方向與問題分析',large:true,chips:CHIPS_SI_DIRECTION});
   }
-  return `<div class="f-item full"><span class="f-label">d. 感覺統合評估</span>
+  return `<div class="f-item full"><span class="f-label">感覺統合</span>
     <div class="btn-group" data-field="siAssessed" data-mode="single">
-      <button type="button" data-value="已進行(SICO)">已進行(SICO)</button>
-      <button type="button" data-value="未進行此項評估">未進行此項評估</button>
+      <button type="button" data-value="已進行(SICO)">有觀察到相關狀況</button>
+      <button type="button" data-value="未進行此項評估">沒有特別觀察</button>
     </div>
   </div>
   <div id="siFields">${fields}</div>`;
 }
 
-/* ---------------- 模板 A:初評 (F-4200-012D) ---------------- */
+/* ---------------- 模板 A:第一次記錄 ---------------- */
 function buildInitialTemplate(){
   return `
-  <details class="card" open><summary>(一)基本資料</summary><div class="card-body">
-    ${h_choice('birthHistory','出生史',['正常','早產','其他'])}
-    <div class="grid">
-      ${h_field('birthHistoryWeeks','早產週數(若早產)')}
-      ${h_field('birthHistoryOther','其他說明')}
-    </div>
-    ${h_choice('medicalHistory','醫療史',['無異常','其他醫療問題'])}
-    ${h_field('medicalHistoryDesc','醫療史說明',{full:true})}
-    <div class="subhead">日常生活狀況(自我照顧能力)</div>
+  <details class="card" open><summary>生活自理小觀察</summary><div class="card-body">
     ${h_choice('feedingChoice','進食',ADL_CHOICE)}
     ${h_textarea('feedingDesc','進食-說明',{chips:CHIPS_ADL_FEEDING})}
     ${h_choice('dressingChoice','穿脫衣物',ADL_CHOICE)}
@@ -376,13 +347,13 @@ function buildInitialTemplate(){
     ${h_textarea('hygieneDesc','盥洗衛生-說明',{chips:CHIPS_ADL_HYGIENE})}
     ${h_choice('mobilityChoice','移動能力',ADL_CHOICE)}
     ${h_textarea('mobilityDesc','移動能力-說明')}
-    ${h_field('schoolHistory','就學史',{full:true})}
-    ${h_field('section1Other','其他',{full:true})}
   </div></details>
 
-  <details class="card" open><summary>(二)家長主訴與期待</summary><div class="card-body">
-    ${h_textarea('parentConcern','家長主訴與期待',{ai:'家長主訴與期待',large:true})}
-    <div class="subhead">作息、日常生活及遊戲表現</div>
+  <details class="card" open><summary>這次聊到的</summary><div class="card-body">
+    ${h_textarea('parentConcern','家長主訴與期待',{ai:'這次聊到的',large:true})}
+  </div></details>
+
+  <details class="card"><summary>平常生活</summary><div class="card-body">
     ${h_textarea('parentHome','居家生活',{chips:CHIPS_PARENT_HOME})}
     <div class="subhead">學校教育</div>
     ${h_choice('schoolStatus','就學狀況',PARENT_SCHOOL_STATUS,true)}
@@ -403,53 +374,35 @@ function buildInitialTemplate(){
     ${h_choiceMulti('parentPlayStyle','遊戲方式(可複選)',PARENT_PLAY_STYLE,true)}
   </div></details>
 
-  <details class="card" open><summary>(三)臨床評估與觀察</summary><div class="card-body">
-    ${h_textarea('obsBehavior','a. 行為表現',{ai:'臨床評估與觀察-行為表現',large:true,chips:CHIPS_OBS_BEHAVIOR})}
+  <details class="card" open><summary>觀察到的表現</summary><div class="card-body">
+    ${h_textarea('obsBehavior','情緒與配合',{ai:'情緒與配合',large:true,chips:CHIPS_OBS_BEHAVIOR})}
     ${buildMotorToolBlock()}
-    ${h_textarea('obsCognition','c. 知覺認知表現',{ai:'臨床評估與觀察-知覺認知表現',large:true,chips:CHIPS_OBS_COGNITION})}
+    ${h_textarea('obsCognition','認知與學習',{ai:'認知與學習',large:true,chips:CHIPS_OBS_COGNITION})}
     ${buildSIBlock()}
   </div></details>
 
-  <details class="card"><summary>(四)問題分析及主要問題</summary><div class="card-body">
-    ${h_textarea('problemAnalysisNarrative','問題分析及主要問題(文字敘述)',{ai:'問題分析及主要問題',large:true})}
-    <div class="subhead">問題項目勾選</div>
-    ${h_checklist('prob',PROBLEM_ITEMS)}
+  <details class="card"><summary>想到的方向</summary><div class="card-body">
+    ${h_textarea('problemAnalysisNarrative','想法',{ai:'想到的方向',large:true})}
   </div></details>
 
-  <details class="card"><summary>(五)治療目標</summary><div class="card-body">
-    ${h_checklist('goalA',GOAL_ITEMS)}
-  </div></details>
-
-  <details class="card"><summary>(六)治療計畫/活動</summary><div class="card-body">
-    ${h_checklist('planA',PLAN_ITEMS)}
-  </div></details>
-
-  <details class="card"><summary>(七)居家衛教建議</summary><div class="card-body">
-    ${h_textarea('homeEducation','居家衛教建議',{ai:'居家衛教建議',large:true})}
-  </div></details>
-
-  <details class="card"><summary>(八)療育建議</summary><div class="card-body">
-    ${h_choice('serviceChoice','服務建議',SERVICE_CHOICE,true)}
-    <div class="grid">
-      ${h_field('serviceFreq','直接職能治療頻率',{unit:'次/每週'})}
-      ${h_field('referTo','轉介對象(若轉介)')}
-    </div>
+  <details class="card"><summary>回家可以做的事</summary><div class="card-body">
+    ${h_textarea('homeEducation','回家可以做的事',{ai:'回家可以做的事',large:true})}
   </div></details>`;
 }
 
-/* ---------------- 模板 B:進展/結案 (F-4200-078D) ---------------- */
+/* ---------------- 模板 B:追蹤記錄/階段小結 ---------------- */
 function buildProgressTemplate(){
   return `
   <div class="card"><div class="card-body">
-    <p class="note" style="font-size:12.5px;">藉由臨床觀察、會談、評估、測驗,而得以下職能表現、治療策略、目標及相關衛教。</p>
+    <p class="note" style="font-size:12.5px;">這次記錄下面幾個小目標的追蹤狀況:</p>
     ${h_goalCard('g1',1)}
     ${h_goalCard('g2',2)}
     ${h_goalCard('g3',3)}
-    <div class="subhead">結案/追蹤處置</div>
-    ${h_choice('dispositionChoice','處置',DISPOSITION_CHOICE,true)}
+    <div class="subhead">後續安排</div>
+    ${h_choice('dispositionChoice','後續安排',DISPOSITION_CHOICE,true)}
     <div class="grid">
       ${h_field('continueMonths','將於幾個月後檢視',{unit:'個月後'})}
-      ${h_field('pauseReason','暫停治療原因')}
+      ${h_field('pauseReason','暫停原因')}
     </div>
   </div></div>`;
 }
@@ -464,20 +417,20 @@ function buildTemplateArea(){
 }
 
 /* ---------------- 狀態管理 ---------------- */
-const STORAGE_KEY = 'nbot2_draft_v1';
+const STORAGE_KEY = 'nbot2_draft_v2';
 let state = {};
 function loadState(){ try{ state = JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}'); }catch(e){ state = {}; } }
 
-const CUSTOM_CHIPS_KEY = 'nbot2_custom_chips_v1';
+const CUSTOM_CHIPS_KEY = 'nbot2_custom_chips_v2';
 let customChipsStore = {};
 function loadCustomChips(){ try{ customChipsStore = JSON.parse(localStorage.getItem(CUSTOM_CHIPS_KEY)||'{}'); }catch(e){ customChipsStore = {}; } }
 function saveCustomChips(){ localStorage.setItem(CUSTOM_CHIPS_KEY, JSON.stringify(customChipsStore)); }
 
-const PATIENT_STORE_KEY = 'nbot2_patient_records_v1';
+const PATIENT_STORE_KEY = 'nbot2_case_records_v2';
 let patientStore = {};
 function loadPatientStore(){ try{ patientStore = JSON.parse(localStorage.getItem(PATIENT_STORE_KEY)||'{}'); }catch(e){ patientStore = {}; } }
 function savePatientStore(){ localStorage.setItem(PATIENT_STORE_KEY, JSON.stringify(patientStore)); }
-function patientKeyOf(name, dob){ return (name||'').trim() + '|' + (dob||'').trim(); }
+function patientKeyOf(code){ return (code||'').trim(); }
 let lastPromptedKey = null;
 
 const AI_SETTINGS_KEY = 'nbot2_ai_settings_v1';
@@ -497,8 +450,8 @@ function saveState(){
   }
 }
 function snapshotPatientRecord(){
-  if(!state.name || !state.dob) return;
-  const key = patientKeyOf(state.name, state.dob);
+  if(!state.caseCode) return;
+  const key = patientKeyOf(state.caseCode);
   patientStore[key] = { savedAt: new Date().toLocaleString('zh-TW',{hour12:false}), data: JSON.parse(JSON.stringify(state)) };
   savePatientStore();
   updatePatientMatchNote();
@@ -506,26 +459,26 @@ function snapshotPatientRecord(){
 function updatePatientMatchNote(){
   const noteEl = document.getElementById('patientMatchNote');
   if(!noteEl) return;
-  if(!state.name || !state.dob){ noteEl.textContent=''; return; }
-  const rec = patientStore[patientKeyOf(state.name, state.dob)];
-  noteEl.textContent = rec ? ('ℹ️ 找到此病人歷史紀錄,上次儲存於 '+rec.savedAt+'。點右上方「載入此病人上次病歷」可帶入。') : '';
+  if(!state.caseCode){ noteEl.textContent=''; return; }
+  const rec = patientStore[patientKeyOf(state.caseCode)];
+  noteEl.textContent = rec ? ('ℹ️ 找到這個代號上次的記錄,儲存於 '+rec.savedAt+'。點右上方「載入這個代號上次的記錄」可帶入。') : '';
 }
 function tryAutoLoadPatient(auto){
-  const key = patientKeyOf(state.name, state.dob);
-  if(!state.name || !state.dob){ if(!auto) alert('請先輸入姓名與出生日期,才能查詢歷史紀錄。'); return; }
+  const key = patientKeyOf(state.caseCode);
+  if(!state.caseCode){ if(!auto) alert('請先輸入代號,才能查詢之前的記錄。'); return; }
   const rec = patientStore[key];
-  if(!rec){ if(!auto) alert('查無此病人的歷史病歷紀錄。'); return; }
+  if(!rec){ if(!auto) alert('查無這個代號之前的記錄。'); return; }
   if(auto && lastPromptedKey===key) return;
   lastPromptedKey = key;
-  const ok = confirm('找到「'+state.name+'」(出生日期:'+state.dob+')於 '+rec.savedAt+' 儲存的病歷紀錄,是否要帶入作為這次紀錄的起始內容?\n(目前表單已輸入的內容將會被覆蓋)');
+  const ok = confirm('找到「'+state.caseCode+'」於 '+rec.savedAt+' 儲存的記錄,是否要帶入作為這次的起始內容?\n(目前已輸入的內容將會被覆蓋)');
   if(ok){
-    const keepName = state.name, keepDob = state.dob;
+    const keepCode = state.caseCode;
     state = JSON.parse(JSON.stringify(rec.data));
-    state.name = keepName; state.dob = keepDob;
-    state.assessDate = ''; state.therapistTime = '';
+    state.caseCode = keepCode;
+    state.assessDate = '';
     currentFormTypeRendered = null;
     saveState(); refreshUI();
-    showToast('已帶入上次病歷內容,請確認並更新本次評估結果');
+    showToast('已帶入上次的記錄,請確認並更新這次的內容');
   }
 }
 function clearAll(){
@@ -572,7 +525,7 @@ function formatText(id){
   if(v && !/[。.!?]$/.test(v)) v += '。';
   state[id] = v; saveState(); refreshUI();
 }
-/* 選擇量表工具時,自動帶出114年新版的固定開頭句型(僅在欄位仍是空白時填入,不覆蓋已寫的內容) */
+/* 選擇工具時,自動帶出開頭句型(僅在欄位仍是空白時填入,不覆蓋已寫的內容) */
 function prefillToolTemplate(id, val){
   if(id==='motorTool'){
     if(val==='PDMS-2'){
@@ -586,11 +539,11 @@ function prefillToolTemplate(id, val){
   }
 }
 
-/* ---------------- AI 潤飾 ---------------- */
+/* ---------------- ✨潤飾 ---------------- */
 async function callClaudeAI(rawText, sectionLabel){
   const settings = loadAISettings();
-  if(!settings.apiKey){ openAIModal(); throw new Error('請先在「AI設定」輸入你的 Claude API 金鑰'); }
-  const sysPrompt = '你是台灣復健醫學部職能治療師的病歷書寫助手。任務:把治療師隨手打的破碎筆記,改寫成正式、專業、符合臨床病歷慣例的繁體中文段落,對應病歷欄位為「'+sectionLabel+'」。只輸出改寫後的內容本身,不要加任何說明、前言、標題或引號。語氣客觀專業,使用職能治療常見術語,句子通順精煉。\n\n'+STYLE_GUIDE;
+  if(!settings.apiKey){ openAIModal(); throw new Error('請先在「潤飾設定」輸入你的 Claude API 金鑰'); }
+  const sysPrompt = '你是協助整理職能治療師早療觀察筆記的小幫手。任務:把治療師隨手打的破碎筆記,改寫成通順、專業、客觀的繁體中文段落,對應的欄位是「'+sectionLabel+'」。只輸出改寫後的內容本身,不要加任何說明、前言、標題或引號。語氣客觀專業,使用職能治療常見術語,句子通順精煉。\n\n'+STYLE_GUIDE;
   const resp = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: {
@@ -621,16 +574,9 @@ function openAIModal(){
 }
 function closeAIModal(){ document.getElementById('aiModal').classList.remove('show'); }
 
-/* ---------------- 匯出病歷全文 ---------------- */
+/* ---------------- 整理成一段話 ---------------- */
 function mark(val, options, multi){
   return options.map(o => ((multi ? (Array.isArray(val)&&val.includes(o)) : val===o) ? '■' : '□') + o).join(' ');
-}
-function checklistText(prefix, items){
-  return items.map((label,i)=>{
-    const id = `${prefix}_${i}`;
-    const desc = state[id+'_desc'];
-    return (state[id]?'■':'□') + label + (desc? '('+desc+')' : '');
-  }).join(' ');
 }
 function goalTrackText(prefix){
   const lines = [];
@@ -643,24 +589,21 @@ function goalTrackText(prefix){
 }
 function composeInitialText(){
   const s = state; const L = []; const add=(x='')=>L.push(x);
-  add('復健醫學部 職能治療 兒童早療病歷紀錄(初評)');
+  add('早療隨手記・幼兒版(第一次記錄)');
   add('');
-  add(`病人姓名:${s.name||''}　　出生日期:${s.dob||''}　　性別:${s.sex||''}`);
-  add(`評估日期:${s.assessDate||''}　　年齡:${s.ageYears||''}歲${s.ageMonths||''}個月　　診斷:${s.diagnosis||''}`);
+  add(`代號:${s.caseCode||''}　　性別:${s.sex||''}`);
+  add(`記錄日期:${s.assessDate||''}　　年齡層:${s.ageGroup||''}　　備註:${s.diagnosis||''}`);
   add('');
-  add('(一)基本資料');
-  add(`出生史:${mark(s.birthHistory,['正常','早產','其他'])}${s.birthHistoryWeeks?'　早產週數:'+s.birthHistoryWeeks:''}${s.birthHistoryOther?'　其他:'+s.birthHistoryOther:''}`);
-  add(`醫療史:${mark(s.medicalHistory,['無異常','其他醫療問題'])}${s.medicalHistoryDesc?'　'+s.medicalHistoryDesc:''}`);
+  add('生活自理小觀察');
   add(`進食:${mark(s.feedingChoice,ADL_CHOICE)}　${s.feedingDesc||''}`);
   add(`穿脫衣物:${mark(s.dressingChoice,ADL_CHOICE)}　${s.dressingDesc||''}`);
   add(`盥洗衛生:${mark(s.hygieneChoice,ADL_CHOICE)}　${s.hygieneDesc||''}`);
   add(`移動能力:${mark(s.mobilityChoice,ADL_CHOICE)}　${s.mobilityDesc||''}`);
-  add(`就學史:${s.schoolHistory||''}`);
-  if(s.section1Other) add(`其他:${s.section1Other}`);
   add('');
-  add('(二)家長主訴與期待');
+  add('這次聊到的');
   add(s.parentConcern||'');
-  add('作息、日常生活及遊戲表現:');
+  add('');
+  add('平常生活');
   add(`　居家生活:${s.parentHome||''}`);
   add('　學校教育:');
   add(`　　就學狀況:${s.schoolStatus||''}`);
@@ -672,9 +615,9 @@ function composeInitialText(){
   add(`　　人際互動:${s.parentInteraction||''}　　眼神對視:${s.parentEyeContact||''}`);
   add(`　　遊戲方式:${mark(s.parentPlayStyle,PARENT_PLAY_STYLE,true)}`);
   add('');
-  add('(三)臨床評估與觀察');
-  add(`行為表現:${s.obsBehavior||''}`);
-  add(`手功能評估工具:${s.motorTool||''}`);
+  add('觀察到的表現');
+  add(`情緒與配合:${s.obsBehavior||''}`);
+  add(`手部表現工具:${s.motorTool||''}`);
   if(s.motorTool==='PDMS-2'){
     add(`　抓握能力:${s.pdmsGrasp||''}`);
     add(`　視動整合能力:${s.pdmsVMI||''}`);
@@ -683,59 +626,45 @@ function composeInitialText(){
     add(`　雙手協調表現:${s.mabcBimanual||''}`);
     add(`　工具操作表現:${s.mabcToolUse||''}`);
   }
-  add(`知覺認知表現:${s.obsCognition||''}`);
-  add(`感覺統合評估:${s.siAssessed||''}`);
+  add(`認知與學習:${s.obsCognition||''}`);
+  add(`感覺統合:${s.siAssessed||''}`);
   if(s.siAssessed==='已進行(SICO)'){
     add(`　感覺調節:${s.obsSensoryModulation||''}`);
     add(`　姿勢／前庭:${s.obsSensoryPosture||''}`);
     add(`　本體覺／兩側整合與動作計畫:${s.obsSensoryBilateral||''}`);
-    add(`　評估情境中的臨床觀察:${s.obsSensoryObservation||''}`);
-    add(`　訓練方向與問題分析:${s.obsSensoryDirection||''}`);
+    add(`　當下觀察到的狀況:${s.obsSensoryObservation||''}`);
+    add(`　想加強的方向:${s.obsSensoryDirection||''}`);
   }
   add('');
-  add('(四)問題分析及主要問題');
+  add('想到的方向');
   add(s.problemAnalysisNarrative||'');
-  add(checklistText('prob',PROBLEM_ITEMS));
   add('');
-  add('(五)治療目標');
-  add(checklistText('goalA',GOAL_ITEMS));
-  add('');
-  add('(六)治療計畫/活動');
-  add(checklistText('planA',PLAN_ITEMS));
-  add('');
-  add('(七)居家衛教建議');
+  add('回家可以做的事');
   add(s.homeEducation||'');
-  add('');
-  add('(八)療育建議');
-  add(`${mark(s.serviceChoice,SERVICE_CHOICE)}${s.serviceFreq?'　治療頻率:每週'+s.serviceFreq+'次':''}${s.referTo?'　轉介:'+s.referTo:''}`);
-  add('');
-  add(`職能治療師:${s.therapist||''}　　時間:${s.therapistTime||''}`);
   return L.join('\n');
 }
 function composeProgressText(){
   const s = state; const L = []; const add=(x='')=>L.push(x);
-  add(`復健醫學部 職能治療 兒童早療 ${mark(s.formType,['進展','結案'])} 病歷紀錄`);
+  add(`早療隨手記・幼兒版(${s.formType==='進展'?'追蹤記錄':'階段小結'})`);
   add('');
-  add(`病人姓名:${s.name||''}　　出生日期:${s.dob||''}　　性別:${s.sex||''}`);
-  add(`評估日期:${s.assessDate||''}　　年齡:${s.ageYears||''}歲${s.ageMonths||''}個月　　診斷:${s.diagnosis||''}`);
+  add(`代號:${s.caseCode||''}　　性別:${s.sex||''}`);
+  add(`記錄日期:${s.assessDate||''}　　年齡層:${s.ageGroup||''}　　備註:${s.diagnosis||''}`);
   add('');
-  add('藉由臨床觀察、會談、評估、測驗,而得以下職能表現、治療策略、目標及相關衛教。');
+  add('這次記錄下面幾個小目標的追蹤狀況:');
   [1,2,3].forEach(n=>{
     const p = 'g'+n;
     add('');
-    add(`【目標${n}】${s[p+'_title']||''}`);
-    add('職能目標達成情形:');
+    add(`【小目標${n}】${s[p+'_title']||''}`);
+    add('達成情形:');
     add(goalTrackText(p));
-    add(`療育表現:${s[p+'_perf']||''}`);
-    add(`問題分析及介入策略:${s[p+'_analysis']||''}`);
-    add(`衛教建議:${s[p+'_edu']||''}`);
+    add(`這次觀察到的表現:${s[p+'_perf']||''}`);
+    add(`想法/怎麼帶:${s[p+'_analysis']||''}`);
+    add(`回家可以做的事:${s[p+'_edu']||''}`);
   });
   add('');
-  add(mark(s.dispositionChoice,DISPOSITION_CHOICE));
-  if(s.dispositionChoice==='繼續於本院接受職能治療') add(`　將於 ${s.continueMonths||''} 個月後,檢視職能目標之達成情形及擬定後續介入計畫`);
-  if(s.dispositionChoice==='暫停治療') add(`　原因:${s.pauseReason||''}`);
-  add('');
-  add(`職能治療師:${s.therapist||''}　　時間:${s.therapistTime||''}`);
+  add(`後續安排:${s.dispositionChoice||''}`);
+  if(s.dispositionChoice==='之後會繼續追蹤') add(`　將於 ${s.continueMonths||''} 個月後,檢視目標達成情形及後續安排`);
+  if(s.dispositionChoice==='先暫停一段時間') add(`　原因:${s.pauseReason||''}`);
   return L.join('\n');
 }
 function composeExportText(){
@@ -751,7 +680,7 @@ function downloadPDF(){
   snapshotPatientRecord();
   const txt = composeExportText();
   const area = document.getElementById('printArea');
-  const title = '復健醫學部 職能治療 兒童早療病歷' + (state.name ? '　'+state.name : '');
+  const title = '早療隨手記・幼兒版' + (state.caseCode ? '　'+state.caseCode : '');
   area.innerHTML = '';
   const h2 = document.createElement('h2');
   h2.style.cssText = 'font-family:inherit;margin:0 0 12px;';
@@ -771,7 +700,7 @@ async function doExport(){
   document.getElementById('exportPanel').scrollIntoView({behavior:'smooth', block:'start'});
   try{
     await navigator.clipboard.writeText(txt);
-    showToast('已複製到剪貼簿,可直接貼到醫院系統');
+    showToast('已複製到剪貼簿,可以自己貼到正式系統');
   }catch(e){
     box.focus(); box.select();
     showToast('已選取文字,請按 Ctrl+C 手動複製');
@@ -852,14 +781,14 @@ document.addEventListener('DOMContentLoaded', function(){
       const id = aiBtn.dataset.ai;
       const label = aiBtn.dataset.aiLabel || '';
       const raw = (state[id]||'').trim();
-      if(!raw){ showToast('請先輸入一些筆記內容,再進行AI潤飾'); return; }
+      if(!raw){ showToast('請先輸入一些筆記內容,再進行潤飾'); return; }
       const original = aiBtn.textContent;
       aiBtn.disabled = true; aiBtn.textContent = '潤飾中...';
       try{
         const polished = await callClaudeAI(raw, label);
-        if(polished){ state[id] = polished; saveState(); refreshUI(); showToast('AI潤飾完成!請再檢查確認內容正確'); }
+        if(polished){ state[id] = polished; saveState(); refreshUI(); showToast('潤飾完成!請再檢查確認內容正確'); }
       }catch(err){
-        showToast('AI潤飾失敗:'+err.message);
+        showToast('潤飾失敗:'+err.message);
       } finally {
         aiBtn.disabled = false; aiBtn.textContent = original;
       }
@@ -877,7 +806,7 @@ document.addEventListener('DOMContentLoaded', function(){
       if(el.tagName==='TEXTAREA'){ autoGrow(el); syncChipsForField(id, el.value); }
     }
     saveState();
-    if(id==='name' || id==='dob'){ tryAutoLoadPatient(true); }
+    if(id==='caseCode'){ tryAutoLoadPatient(true); }
   });
 
   document.getElementById('btnExport').addEventListener('click', doExport);
@@ -899,7 +828,7 @@ document.addEventListener('DOMContentLoaded', function(){
   });
   document.getElementById('btnAiSave').addEventListener('click', function(){
     saveAISettings({ apiKey: document.getElementById('aiKeyInput').value.trim(), model: document.getElementById('aiModelInput').value });
-    showToast('AI設定已儲存'); closeAIModal();
+    showToast('設定已儲存'); closeAIModal();
   });
   document.getElementById('btnAiClear').addEventListener('click', function(){
     if(!confirm('確定要清除已儲存的 API 金鑰嗎?')) return;
